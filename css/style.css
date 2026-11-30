@@ -333,7 +333,7 @@ html[lang="it"] .nav__lang [data-l="it"], html[lang="en"] .nav__lang [data-l="en
 .arm__readout,.arm__tag{position:absolute;left:14px;font-size:11px;letter-spacing:0;text-transform:none;color:var(--ink-3);white-space:pre}
 .arm__readout{bottom:10px}
 .arm__tag{top:10px}
-.uni__img--auto{aspect-ratio:auto;padding:14px 10px}
+.uni__img--auto{aspect-ratio:auto;padding:14px 10px;background:var(--card)}
 .uni__img--auto img{height:auto;object-fit:contain}
 .uni:hover .uni__img img{transform:scale(1.03)}
 .uni__body{padding:20px 22px 22px}
@@ -412,3 +412,6 @@ html.js.anim .rv{opacity:0;transform:translateY(28px)}
 .about .path__body .skills{margin-top:clamp(32px,4vw,56px)}
 @media (max-width:860px){ .group-head{grid-template-columns:1fr} .shots--3{grid-template-columns:1fr 1fr} }
 @media (max-width:620px){ .nav__links a:nth-child(3){display:inline} .nav__links a:nth-child(1),.nav__links a:nth-child(2){display:none} }
+
+.svgfig .dot{animation:svdot 6s ease-in-out infinite both}
+@keyframes svdot{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
