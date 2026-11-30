@@ -217,6 +217,11 @@ html[lang="it"] .nav__lang [data-l="it"], html[lang="en"] .nav__lang [data-l="en
 /* go2 */
 .hero-shot{border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:var(--bg-2)}
 .hero-shot img{width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.hero-shot--video{position:relative;aspect-ratio:1260/558;background:#111827}
+.hero-shot--video video{width:100%;height:100%;object-fit:cover}
+.hero-shot--video figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;padding:14px 16px;
+  color:#fff;background:linear-gradient(transparent, rgba(0,0,0,.5));text-transform:none;letter-spacing:0;font-size:12px}
+@media (max-width:620px){ .hero-shot--video{aspect-ratio:16/10} .hero-shot--video figcaption .rec{display:none} }
 .kpis--table .kpi p{font-size:13.5px;color:var(--ink-2);line-height:1.45;margin-top:6px}
 .kpi b small.soft{background:none;color:var(--ink-3);border:1px solid var(--line);padding:3px 7px}
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(40px,5vw,72px)}

@@ -60,8 +60,8 @@
       <span class="ln"><span><em>Simone</em></span></span>
     </h1>
     <div class="hero__lede">
-      <p class="it">Ingegnere dell'automazione. Lavoro dove il controllo incontra l'apprendimento: dal reinforcement learning in simulazione fino al firmware che gira su un robot vero.</p>
-      <p class="en">Automation engineer. I work where control meets learning: from reinforcement learning in simulation down to firmware running on a real robot.</p>
+      <p class="it">Ingegnere dell'automazione. Insegno ai robot a muoversi: con il reinforcement learning in simulazione, con le dimostrazioni di persone in realtà virtuale e con un PID a 100 Hz su un microcontrollore.</p>
+      <p class="en">Automation engineer. I teach robots to move: with reinforcement learning in simulation, with demonstrations from people in virtual reality, and with a 100 Hz PID on a microcontroller.</p>
     </div>
     <dl class="hero__meta mono">
       <div><dt><span class="it">Formazione</span><span class="en">Education</span></dt><dd><span class="it">LM Ing. Automazione, 110L</span><span class="en">MSc Automation Eng., 110 cum laude</span></dd></div>
@@ -89,7 +89,7 @@
   <div class="wrap sec-head">
     <span class="mono idx">(01)</span>
     <h2 class="rv"><span class="it">Progetti <em>selezionati</em></span><span class="en">Selected <em>work</em></span></h2>
-    <p class="sec-head__note rv"><span class="it">Il codice è in repository private: lo mostro volentieri durante un colloquio. Qui ci sono i risultati.</span><span class="en">Source code lives in private repositories and I'm happy to walk through it in an interview. Here are the results.</span></p>
+    <p class="sec-head__note rv"><span class="it">Video, numeri e schermate dei progetti. Il codice è privato: te lo mostro volentieri in un colloquio.</span><span class="en">Videos, numbers and screenshots. The code is private; I'm glad to walk you through it in an interview.</span></p>
   </div>
 
   <!-- ---- 01 Go2 ---- -->
@@ -104,15 +104,16 @@
         </div>
       </header>
 
-      <figure class="hero-shot rv">
-        <img src="assets/img/go2-closeup.webp" alt="Il Go2 simulato in un magazzino in Isaac Sim" width="1920" height="1080" loading="lazy">
+      <figure class="hero-shot hero-shot--video rv">
+        <video data-autoplay muted loop playsinline preload="none" poster="assets/img/go2-mesh.webp" src="assets/video/go2-mesh.mp4" aria-label="Teleoperazione del Go2 con l'ambiente ricostruito come mesh"></video>
+        <figcaption class="mono"><span class="it">Teleoperazione con l'ambiente ricostruito come mesh dalla telecamera del robot · video accelerato 2×</span><span class="en">Teleoperation with the environment rebuilt as a mesh from the robot's camera · 2× speed</span><span class="rec" aria-hidden="true">● LIVE</span></figcaption>
       </figure>
 
       <div class="case__cols">
         <div class="case__body rv">
           <ul class="ticks">
             <li><span class="it"><b>Locomozione</b>: policy PPO a 50 Hz che insegue un comando a quattro canali (velocità avanti e laterale, imbardata e inclinazione del corpo), per guardare in alto o in basso mentre cammina.</span><span class="en"><b>Locomotion</b>: a 50 Hz PPO policy tracking a four-channel command (forward and lateral velocity, yaw rate and body pitch), so the robot can look up or down while walking.</span></li>
-            <li><span class="it"><b>Teleoperazione in VR</b>: la telecamera ZED simulata diventa una nuvola di punti filtrata e compressa, trasmessa al visore in tempo reale. Con questa interfaccia ho raccolto 1668 dimostrazioni da 16 operatori.</span><span class="en"><b>VR teleoperation</b>: the simulated ZED camera becomes a filtered, compressed point cloud streamed to the headset in real time. With it I collected 1668 demonstrations from 16 operators.</span></li>
+            <li><span class="it"><b>Teleoperazione in VR</b>: la telecamera ZED simulata diventa una nuvola di punti filtrata e compressa, trasmessa al visore in tempo reale e ricostruita come mesh per renderla più leggibile. Con questa interfaccia ho raccolto 1668 dimostrazioni da 16 operatori.</span><span class="en"><b>VR teleoperation</b>: the simulated ZED camera becomes a filtered, compressed point cloud streamed to the headset in real time and rebuilt as a mesh to make it easier to read. With it I collected 1668 demonstrations from 16 operators.</span></li>
             <li><span class="it"><b>Imitation learning</b>: behavioural cloning contro conditional flow matching per la navigazione con evitamento ostacoli, con memoria di occupazione egocentrica, più una modalità di shared autonomy.</span><span class="en"><b>Imitation learning</b>: behavioural cloning versus conditional flow matching for obstacle-avoiding navigation, with an egocentric occupancy memory, plus a shared-autonomy mode.</span></li>
           </ul>
           <ul class="tags mono"><li>Isaac Lab</li><li>PyTorch</li><li>PPO · skrl</li><li>Flow Matching</li><li>WebXR · Quest 3</li><li>React · Three.js</li><li>Docker</li></ul>
@@ -130,7 +131,7 @@
         <figure><img src="assets/img/go2-vr.webp" alt="Vista dell'operatore nel visore: nuvola di punti del magazzino" width="1280" height="800" loading="lazy"><figcaption class="mono"><span class="it">Cosa vede l'operatore nel visore</span><span class="en">What the operator sees in the headset</span></figcaption></figure>
         <figure><img src="assets/img/go2-pitch.webp" alt="Il Go2 inclina il corpo di 20 gradi verso l'alto" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Inclinazione del corpo a +20°</span><span class="en">Body pitch at +20°</span></figcaption></figure>
         <figure><img src="assets/img/go2-walking.webp" alt="Il Go2 cammina tra gli ostacoli verso un checkpoint" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Navigazione tra gli ostacoli</span><span class="en">Navigating between obstacles</span></figcaption></figure>
-        <figure><img src="assets/img/go2-warehouse.webp" alt="Panoramica del magazzino simulato con ostacoli" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Il magazzino simulato</span><span class="en">The simulated warehouse</span></figcaption></figure>
+        <figure><img src="assets/img/go2-closeup.webp" alt="Il Go2 nel magazzino simulato in Isaac Sim" width="1920" height="1080" loading="lazy"><figcaption class="mono"><span class="it">Il Go2 nel magazzino di Isaac Sim</span><span class="en">The Go2 in the Isaac Sim warehouse</span></figcaption></figure>
       </div>
 
       <div class="figs">
@@ -214,17 +215,16 @@
           <p class="en">A web app that runs entirely on-device, on iPhone and desktop. Video never leaves the phone.</p>
           <ul class="ticks">
             <li><span class="it"><b>rPPG</b>: frequenza cardiaca dalle variazioni di colore del volto (GREEN, CHROM, POS) con indice di qualità del segnale. Errore medio di 1,4 BPM sul dataset MCD-rPPG.</span><span class="en"><b>rPPG</b>: heart rate from facial colour changes (GREEN, CHROM, POS) with a signal-quality index. 1.4 BPM mean error on the MCD-rPPG dataset.</span></li>
-            <li><span class="it"><b>GazeTalk</b>: tastiera italiana comandata con lo sguardo per la comunicazione aumentativa, con calibrazione a 9 punti e sintesi vocale.</span><span class="en"><b>GazeTalk</b>: gaze-controlled Italian keyboard for augmentative communication, 9-point calibration and speech output.</span></li>
             <li><span class="it"><b>TapScore</b>: valutazione oggettiva del finger tapping, validata con riprese a 240 fps.</span><span class="en"><b>TapScore</b>: objective finger-tapping assessment, validated against 240 fps footage.</span></li>
-            <li><span class="it">Processo ispirato a IEC 62304 e analisi dei rischi ispirata a ISO 14971, con requisiti tracciati fino ai test.</span><span class="en">Process inspired by IEC 62304 and risk analysis inspired by ISO 14971, with requirements traced down to tests.</span></li>
+            <li><span class="it">Validazione con un protocollo scritto prima dei test: pagina di riferimento sincronizzata con l'orologio dei dispositivi e saturimetro come confronto. Processo ispirato a IEC 62304, analisi dei rischi ispirata a ISO 14971.</span><span class="en">Validation against a protocol written before testing: a reference page synced to the devices' clock and a pulse oximeter as ground truth. Process inspired by IEC 62304, risk analysis inspired by ISO 14971.</span></li>
           </ul>
           <ul class="tags mono"><li>TypeScript</li><li>MediaPipe</li><li>Signal processing</li><li>Python · pytest</li><li>CI</li></ul>
           <a class="btn" href="https://mariosimone2k.github.io/apps/VitaCam/" target="_blank" rel="noopener"><span class="it">Apri la demo</span><span class="en">Open the demo</span><i aria-hidden="true">↗</i></a>
         </div>
       </header>
       <div class="case__media stack rv">
-        <img class="stack__a" src="assets/img/vitacam-gazetalk-keyboard.webp" alt="Tastiera GazeTalk con le lettere più frequenti al centro" loading="lazy" width="1280" height="800">
-        <img class="stack__b" src="assets/img/vitacam-home.webp" alt="Schermata principale di VitaCam con i moduli" loading="lazy" width="1100" height="760">
+        <img class="stack__a" src="assets/img/vitacam-home.webp" alt="Schermata principale di VitaCam con i moduli" loading="lazy" width="1100" height="760">
+        <img class="stack__b" src="assets/img/vitacam-reference.webp" alt="Pagina di riferimento per il protocollo di validazione rPPG" loading="lazy" width="1100" height="760">
         <img class="stack__c phone" src="assets/img/vitacam-mobile.webp" alt="VitaCam su iPhone" loading="lazy" width="720" height="1558">
       </div>
     </div>
@@ -316,7 +316,7 @@
       <img src="assets/img/mario.webp" alt="Ritratto di Mario Simone" width="900" height="1200" loading="lazy">
     </figure>
     <div class="path__body">
-      <p class="path__intro rv"><span class="it">Ho un Master in Robotica e mi sono specializzato in Cyber-Physical Systems. Cerco un ruolo in robotica, automazione industriale o sistemi autonomi, anche UAV, dove portare algoritmi avanzati su sistemi reali.</span><span class="en">I hold a Master in Robotics and specialised in Cyber-Physical Systems. I'm looking for a role in robotics, industrial automation or autonomous systems, UAVs included, where I can bring advanced algorithms onto real hardware.</span></p>
+      <p class="path__intro rv"><span class="it">Vengo dall'automatica classica: modelli, controllo robusto, PLC. Con la tesi ci ho aggiunto l'apprendimento, e un quadrupede ha imparato a camminare e a orientarsi guardando sedici persone guidarlo. Fuori dall'università costruisco robot, stampo pezzi in 3D e scrivo le app che mi servono. Cerco un team in cui tutte queste cose servano insieme.</span><span class="en">I come from classical automation: models, robust control, PLCs. My thesis added learning to that, and a quadruped learned to walk and find its way by watching sixteen people drive it. Outside university I build robots, 3D-print parts and write the apps I need. I'm looking for a team where all of that is useful at once.</span></p>
 
       <ol class="tl">
         <li class="rv"><time class="mono">2026</time><div><h4><span class="it">Laurea Magistrale in Ingegneria dell'Automazione</span><span class="en">MSc in Automation Engineering</span></h4><p>Politecnico di Bari · <b>110 e lode</b></p><p class="sub"><span class="it">Tesi in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span><span class="en">Thesis in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span></p></div></li>
@@ -344,7 +344,7 @@
   <div class="wrap">
     <span class="mono idx">(03)</span>
     <h2 class="contact__title rv"><span class="it">Parliamone.</span><span class="en">Let's talk.</span></h2>
-    <p class="contact__lede rv"><span class="it">Per colloqui, collaborazioni o per vedere il codice di un progetto, scrivimi su LinkedIn.</span><span class="en">For interviews, collaborations or a walkthrough of any project's code, reach me on LinkedIn.</span></p>
+    <p class="contact__lede rv"><span class="it">Se hai un robot da far muovere o un impianto da far funzionare meglio, scrivimi su LinkedIn.</span><span class="en">If you have a robot that needs to move, or a plant that should run better, message me on LinkedIn.</span></p>
     <div class="contact__links rv">
       <a class="big-link" href="https://www.linkedin.com/in/mario-simone-a57969440" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a>
       <a class="big-link" href="https://github.com/mariosimone2k" target="_blank" rel="noopener">GitHub <i aria-hidden="true">↗</i></a>

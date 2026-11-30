@@ -64,6 +64,14 @@
     }, { threshold: 0.35 }).observe(video);
   }
 
+  /* ---------- other videos: play only while visible ---------- */
+  document.querySelectorAll('video[data-autoplay]').forEach(function (v) {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting && !reduced) v.play().catch(function () {}); else v.pause(); });
+    }, { threshold: 0.3 }).observe(v);
+  });
+
   /* ---------- KPI bars ---------- */
   const kpis = document.querySelector('.kpis');
   if (kpis && 'IntersectionObserver' in window) {
@@ -123,7 +131,7 @@
   gsap.to('.stack__c', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.stack', scrub: true } });
 
   // go2 hero shot: slow zoom-out while scrolling through
-  gsap.fromTo('.hero-shot img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.hero-shot', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.hero-shot video', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.hero-shot', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   // portrait parallax
   gsap.fromTo('.portrait img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.portrait', scrub: true } });
