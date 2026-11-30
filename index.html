@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mario Simone — Ingegnere dell'Automazione</title>
+<meta name="description" content="Mario Simone, ingegnere dell'automazione. Robotica mobile, controllo, reinforcement e imitation learning, sistemi embedded.">
+<meta name="author" content="Mario Simone">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mariosimone2k.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mario Simone — Ingegnere dell'Automazione">
+<meta property="og:description" content="Robotica mobile, controllo, reinforcement e imitation learning, sistemi embedded.">
+<meta property="og:url" content="https://mariosimone2k.github.io/">
+<meta property="og:image" content="https://mariosimone2k.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+  if(!l){l=(navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en'}
+  document.documentElement.lang=l;document.documentElement.classList.add('js')})();
+</script>
+</head>
+<body>
+<a class="skip" href="#work"><span class="it">Vai ai progetti</span><span class="en">Skip to work</span></a>
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="#top" aria-label="Mario Simone">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 29V11l6 10 6-10v18M25 27.5c1.4 1.2 3.1 1.8 4.8 1.6 2-.3 3.2-1.6 3-3.4-.2-1.7-1.6-2.4-3.6-3-2.3-.7-3.8-1.5-3.8-3.6 0-1.9 1.6-3.3 3.7-3.3 1.4 0 2.7.5 3.6 1.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="Sezioni">
+    <a href="#work"><span class="it">Progetti</span><span class="en">Work</span></a>
+    <a href="#path"><span class="it">Percorso</span><span class="en">Background</span></a>
+    <a href="#contact"><span class="it">Contatti</span><span class="en">Contact</span></a>
+  </nav>
+  <button class="nav__lang" id="langBtn" type="button" aria-label="Cambia lingua / Switch language">
+    <span data-l="it">IT</span><span class="sep">/</span><span data-l="en">EN</span>
+  </button>
+  <div class="nav__progress" id="progress"></div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas class="hero__cloud" id="heroCloud" aria-hidden="true"></canvas>
+  <div class="wrap hero__inner">
+    <p class="hero__eyebrow mono">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="it">Disponibile da subito · aperto a trasferimenti</span>
+      <span class="en">Available now · open to relocation</span>
+    </p>
+    <h1 class="hero__title">
+      <span class="ln"><span>Mario</span></span>
+      <span class="ln"><span><em>Simone</em></span></span>
+    </h1>
+    <div class="hero__lede">
+      <p class="it">Ingegnere dell'automazione. Lavoro dove il controllo incontra l'apprendimento: dal reinforcement learning in simulazione fino al firmware che gira su un robot vero.</p>
+      <p class="en">Automation engineer. I work where control meets learning: from reinforcement learning in simulation down to firmware running on a real robot.</p>
+    </div>
+    <dl class="hero__meta mono">
+      <div><dt><span class="it">Formazione</span><span class="en">Education</span></dt><dd><span class="it">LM Ing. Automazione, 110L</span><span class="en">MSc Automation Eng., 110 cum laude</span></dd></div>
+      <div><dt><span class="it">Focus</span><span class="en">Focus</span></dt><dd><span class="it">Robotica mobile · RL · Embedded</span><span class="en">Mobile robotics · RL · Embedded</span></dd></div>
+      <div><dt><span class="it">Base</span><span class="en">Based in</span></dt><dd>Matera, IT</dd></div>
+    </dl>
+  </div>
+  <a class="hero__scroll mono" href="#work"><span class="it">Scorri</span><span class="en">Scroll</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section class="facts wrap" aria-label="In breve">
+  <div class="fact rv"><b class="num" data-to="110">110</b><sup>L</sup>
+    <p><span class="it">Laurea magistrale in Ingegneria dell'Automazione, Politecnico di Bari</span><span class="en">MSc in Automation Engineering, Politecnico di Bari</span></p></div>
+  <div class="fact rv"><b class="num" data-to="16">16</b>
+    <p><span class="it">operatori in realtà virtuale per la raccolta dati della tesi</span><span class="en">VR operators recorded for the thesis dataset</span></p></div>
+  <div class="fact rv"><b class="num" data-to="100">100</b><sup>Hz</sup>
+    <p><span class="it">anello di controllo deterministico su STM32 e FreeRTOS</span><span class="en">deterministic control loop on STM32 and FreeRTOS</span></p></div>
+  <div class="fact rv"><b class="num" data-to="4">4</b>
+    <p><span class="it">web app pubblicate, utilizzabili oggi da iPhone</span><span class="en">web apps shipped and usable today on iPhone</span></p></div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work" id="work">
+  <div class="wrap sec-head">
+    <span class="mono idx">(01)</span>
+    <h2 class="rv"><span class="it">Progetti <em>selezionati</em></span><span class="en">Selected <em>work</em></span></h2>
+    <p class="sec-head__note rv"><span class="it">Il codice è in repository private: lo mostro volentieri durante un colloquio. Qui ci sono i risultati.</span><span class="en">Source code lives in private repositories and I'm happy to walk through it in an interview. Here are the results.</span></p>
+  </div>
+
+  <!-- ---- 01 Go2 ---- -->
+  <article class="case" id="go2">
+    <div class="wrap case__grid">
+      <header class="case__head">
+        <p class="case__meta mono"><span>01</span><span class="it">Tesi magistrale · 2026</span><span class="en">MSc thesis · 2026</span></p>
+        <h3 class="rv"><span class="it">Teleoperazione immersiva e imitation learning per un robot quadrupede</span><span class="en">Immersive teleoperation and imitation learning for a quadruped robot</span></h3>
+        <div class="case__body rv">
+          <p class="it">Un Unitree Go2 simulato in NVIDIA Isaac Sim / Isaac Lab, guidato da operatori con un visore Meta Quest 3 e poi capace di muoversi da solo imparando dalle loro dimostrazioni.</p>
+          <p class="en">A simulated Unitree Go2 in NVIDIA Isaac Sim / Isaac Lab, driven by operators wearing a Meta Quest 3 headset and then able to move on its own by learning from their demonstrations.</p>
+          <ul class="ticks">
+            <li><span class="it">Infrastruttura di teleoperazione in WebXR con nuvola di punti in tempo reale e raccolta dati da 16 operatori.</span><span class="en">WebXR teleoperation stack with a real-time point cloud, and a dataset collected from 16 operators.</span></li>
+            <li><span class="it">Controller di locomozione addestrato con reinforcement learning (PPO), esteso con il controllo attivo dell'inclinazione del corpo.</span><span class="en">Locomotion controller trained with reinforcement learning (PPO), extended with active body-pitch control.</span></li>
+            <li><span class="it">Confronto tra behavioural cloning e una policy generativa (conditional flow matching) per la navigazione con evitamento ostacoli, più una modalità di shared autonomy.</span><span class="en">Behavioural cloning compared with a generative policy (conditional flow matching) for obstacle-avoiding navigation, plus a shared-autonomy mode.</span></li>
+          </ul>
+          <p class="notice mono"><span class="it">Articolo scientifico in preparazione con il gruppo di ricerca. Risultati quantitativi e video saranno pubblicati dopo la sottomissione.</span><span class="en">Paper in preparation with the research group. Quantitative results and videos will be published after submission.</span></p>
+          <ul class="tags mono"><li>Isaac Lab</li><li>PPO · skrl</li><li>Flow Matching</li><li>Behavioural Cloning</li><li>WebXR</li><li>React · Three.js</li><li>Docker</li></ul>
+        </div>
+      </header>
+      <figure class="case__media case__media--cloud rv">
+        <canvas id="go2Cloud" aria-label="Illustrazione animata: nuvola di punti di un robot quadrupede"></canvas>
+        <figcaption class="mono"><span class="it">Illustrazione generata nel browser, non dati sperimentali.</span><span class="en">Browser-generated illustration, not experimental data.</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ---- 02 Line follower ---- -->
+  <article class="case" id="linefollower">
+    <div class="wrap">
+      <header class="case__head case__head--wide">
+        <p class="case__meta mono"><span>02</span><span class="it">Robotica embedded · 2026</span><span class="en">Embedded robotics · 2026</span></p>
+        <h3 class="rv"><span class="it">Un line follower costruito da zero, con micro-ROS</span><span class="en">A line follower built from scratch, with micro-ROS</span></h3>
+      </header>
+
+      <div class="reel rv" id="reel">
+        <figure class="reel__main">
+          <video id="reelVideo" muted loop playsinline preload="metadata" poster="assets/img/bee-monza.webp" src="assets/video/bee-monza.mp4"></video>
+          <figcaption class="mono"><span id="reelLabel">Circuito “Monza”</span><span class="rec" aria-hidden="true">● REC</span></figcaption>
+        </figure>
+        <div class="reel__thumbs" role="tablist" aria-label="Circuiti">
+          <button class="is-on" data-v="monza" data-l="Monza"><img src="assets/img/bee-monza.webp" alt="" loading="lazy"><span class="mono">Monza</span></button>
+          <button data-v="o" data-l="Ovale"><img src="assets/img/bee-o.webp" alt="" loading="lazy"><span class="mono">Ovale</span></button>
+          <button data-v="s" data-l="S"><img src="assets/img/bee-s.webp" alt="" loading="lazy"><span class="mono">S</span></button>
+          <button data-v="rettangolo" data-l="Rettangolo"><img src="assets/img/bee-rettangolo.webp" alt="" loading="lazy"><span class="mono">Rettangolo</span></button>
+          <button data-v="l" data-l="L"><img src="assets/img/bee-l.webp" alt="" loading="lazy"><span class="mono">L</span></button>
+        </div>
+      </div>
+
+      <div class="case__cols">
+        <div class="case__body rv">
+          <p class="it">Robot a trazione differenziale progettato e programmato da me: telaio parametrico in OpenSCAD stampato in 3D, STM32 NUCLEO per il controllo, Raspberry Pi come ponte e una stazione ROS 2 su PC.</p>
+          <p class="en">A differential-drive robot I designed and programmed: parametric OpenSCAD chassis, 3D printed; an STM32 NUCLEO for control; a Raspberry Pi as bridge; and a ROS 2 station on a PC.</p>
+          <ul class="ticks">
+            <li><span class="it">PID a 100 Hz su FreeRTOS con temporizzazione assoluta, anti-windup e retroazione del giroscopio (MPU6050) per smorzare le oscillazioni.</span><span class="en">100 Hz PID on FreeRTOS with absolute timing, anti-windup and gyroscope feedback (MPU6050) to damp oscillations.</span></li>
+            <li><span class="it">micro-ROS sull'STM32: guadagni tarati a caldo da un topic ROS 2, senza riflashare il firmware.</span><span class="en">micro-ROS on the STM32: gains tuned live from a ROS 2 topic, no re-flashing.</span></li>
+            <li><span class="it">Tutto containerizzato con Docker; ogni prova genera un report automatico dell'anello di controllo.</span><span class="en">Fully containerised with Docker; every run produces an automatic control-loop report.</span></li>
+          </ul>
+          <ul class="tags mono"><li>STM32 · C</li><li>FreeRTOS</li><li>micro-ROS</li><li>ROS 2</li><li>Raspberry Pi</li><li>OpenSCAD</li><li>Python</li></ul>
+        </div>
+        <div class="kpis rv">
+          <p class="kpis__title mono"><span class="it">Effetto del giroscopio nel controllo · circuito L, velocità 750</span><span class="en">Effect of gyro feedback · L track, speed 750</span></p>
+          <div class="kpi"><span class="mono"><span class="it">Tempo in traccia</span><span class="en">Time on track</span></span><b>80,4% <i>→</i> 91,7%</b><div class="bar"><s style="--a:.804"></s><s style="--a:.917"></s></div></div>
+          <div class="kpi"><span class="mono"><span class="it">Errore medio assoluto</span><span class="en">Mean absolute error</span></span><b>0,44 <i>→</i> 0,24 <small>−46%</small></b><div class="bar bar--inv"><s style="--a:.44"></s><s style="--a:.24"></s></div></div>
+          <div class="kpi"><span class="mono">RMSE</span><b>1,05 <i>→</i> 0,87</b><div class="bar bar--inv"><s style="--a:.52"></s><s style="--a:.435"></s></div></div>
+        </div>
+      </div>
+
+      <figure class="arch rv" aria-label="Architettura del sistema">
+        <svg viewBox="0 0 1000 220" role="img">
+          <title>STM32 → micro-ROS su seriale → Raspberry Pi → DDS su Wi-Fi → PC con ROS 2</title>
+          <g class="arch__node"><rect x="10" y="40" width="250" height="140" rx="4"/><text x="30" y="72" class="t">STM32 NUCLEO</text><text x="30" y="102">FreeRTOS · PID 100 Hz</text><text x="30" y="126">IR array · MPU6050</text><text x="30" y="150">L298N · PWM</text></g>
+          <g class="arch__node"><rect x="375" y="40" width="250" height="140" rx="4"/><text x="395" y="72" class="t">Raspberry Pi</text><text x="395" y="102">micro-ROS agent</text><text x="395" y="126">Docker</text></g>
+          <g class="arch__node"><rect x="740" y="40" width="250" height="140" rx="4"/><text x="760" y="72" class="t">PC · ROS 2</text><text x="760" y="102">/pid_tune · /auto_speed</text><text x="760" y="126">teleop · plotter</text><text x="760" y="150">report automatici</text></g>
+          <g class="arch__link"><path d="M262 110H373"/><text x="275" y="98">UART / USB</text></g>
+          <g class="arch__link"><path d="M627 110H738"/><text x="640" y="98">DDS · Wi-Fi</text></g>
+          <circle class="arch__pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M262 110H373 M627 110H738"/></circle>
+        </svg>
+      </figure>
+
+      <figure class="plot rv">
+        <picture><img src="assets/img/bee-report.webp" alt="Report dell'anello di controllo: errore IR nel tempo, distribuzione dell'errore, azione PID e PWM dei due motori" loading="lazy" width="1800" height="1286"></picture>
+        <figcaption class="mono"><span class="it">Report generato a fine prova: errore IR, distribuzione dell'errore, azione del PID e PWM dei motori (ovale, velocità 900).</span><span class="en">Report generated after each run: IR error, error distribution, PID action and motor PWM (oval track, speed 900).</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ---- 03 VitaCam ---- -->
+  <article class="case" id="vitacam">
+    <div class="wrap case__grid case__grid--rev">
+      <header class="case__head">
+        <p class="case__meta mono"><span>03</span><span class="it">Computer vision · 2026</span><span class="en">Computer vision · 2026</span></p>
+        <h3 class="rv"><span class="it">VitaCam: misure senza contatto da una telecamera</span><span class="en">VitaCam: contactless measurements from a camera</span></h3>
+        <div class="case__body rv">
+          <p class="it">Web app che gira interamente sul dispositivo, su iPhone e su PC. Il video non lascia mai il telefono.</p>
+          <p class="en">A web app that runs entirely on-device, on iPhone and desktop. Video never leaves the phone.</p>
+          <ul class="ticks">
+            <li><span class="it"><b>rPPG</b>: frequenza cardiaca dalle variazioni di colore del volto (GREEN, CHROM, POS) con indice di qualità del segnale. Errore medio di 1,4 BPM sul dataset MCD-rPPG.</span><span class="en"><b>rPPG</b>: heart rate from facial colour changes (GREEN, CHROM, POS) with a signal-quality index. 1.4 BPM mean error on the MCD-rPPG dataset.</span></li>
+            <li><span class="it"><b>GazeTalk</b>: tastiera italiana comandata con lo sguardo per la comunicazione aumentativa, con calibrazione a 9 punti e sintesi vocale.</span><span class="en"><b>GazeTalk</b>: gaze-controlled Italian keyboard for augmentative communication, 9-point calibration and speech output.</span></li>
+            <li><span class="it"><b>TapScore</b>: valutazione oggettiva del finger tapping, validata con riprese a 240 fps.</span><span class="en"><b>TapScore</b>: objective finger-tapping assessment, validated against 240 fps footage.</span></li>
+            <li><span class="it">Processo ispirato a IEC 62304 e analisi dei rischi ispirata a ISO 14971, con requisiti tracciati fino ai test.</span><span class="en">Process inspired by IEC 62304 and risk analysis inspired by ISO 14971, with requirements traced down to tests.</span></li>
+          </ul>
+          <ul class="tags mono"><li>TypeScript</li><li>MediaPipe</li><li>Signal processing</li><li>Python · pytest</li><li>CI</li></ul>
+          <a class="btn" href="https://mariosimone2k.github.io/apps/VitaCam/" target="_blank" rel="noopener"><span class="it">Apri la demo</span><span class="en">Open the demo</span><i aria-hidden="true">↗</i></a>
+        </div>
+      </header>
+      <div class="case__media stack rv">
+        <img class="stack__a" src="assets/img/vitacam-gazetalk-keyboard.webp" alt="Tastiera GazeTalk con le lettere più frequenti al centro" loading="lazy" width="1280" height="800">
+        <img class="stack__b" src="assets/img/vitacam-home.webp" alt="Schermata principale di VitaCam con i moduli" loading="lazy" width="1100" height="760">
+        <img class="stack__c phone" src="assets/img/vitacam-mobile.webp" alt="VitaCam su iPhone" loading="lazy" width="720" height="1558">
+      </div>
+    </div>
+  </article>
+
+  <!-- ---- 04 Game ---- -->
+  <article class="case case--game" id="maggio">
+    <div class="wrap">
+      <header class="case__head case__head--wide">
+        <p class="case__meta mono"><span>04</span><span class="it">Game design · in sviluppo</span><span class="en">Game design · in progress</span></p>
+        <h3 class="rv"><span class="it">Il Maggio di Accettura, un videogioco per iPhone</span><span class="en">Il Maggio di Accettura, an iPhone game</span></h3>
+        <div class="case__body case__body--wide rv">
+          <p class="it">La festa arborea della Basilicata in nove fasi giocabili, dal taglio del cerro nel bosco di Montepiano alla scalata in piazza e ai fuochi. Prototipo HTML5 con illustrazioni e musica originali generate via codice; la versione definitiva è in sviluppo su Unity 6.</p>
+          <p class="en">Basilicata's tree festival in nine playable phases, from felling the oak in the Montepiano woods to the climb in the square and the fireworks. HTML5 prototype with original art and music generated in code; the full version is in development in Unity 6.</p>
+        </div>
+      </header>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="gallery__track" id="galleryTrack">
+        <figure><img src="assets/img/maggio-menu.webp" alt="Menu del gioco con le nove fasi" loading="lazy" width="720" height="1558"><figcaption class="mono">00 · Menu</figcaption></figure>
+        <figure><img src="assets/img/maggio-taglio.webp" alt="Fase 1, il taglio del cerro" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">01 · Il taglio</span><span class="en">01 · The felling</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-trasporto.webp" alt="Fase 2, il trasporto con i buoi" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">02 · Il trasporto</span><span class="en">02 · The haul</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-cima.webp" alt="Fase 4, la cima portata a spalla" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">04 · La cima</span><span class="en">04 · The crown</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-innesto.webp" alt="Fase 5, l'innesto in piazza" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">05 · L'innesto</span><span class="en">05 · The joining</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-scalata.webp" alt="Fase 8, la scalata del Maggio" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">08 · La scalata</span><span class="en">08 · The climb</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-fuochi.webp" alt="Fase 9, i fuochi al tratturo" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">09 · I fuochi</span><span class="en">09 · Fireworks</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="wrap"><ul class="tags mono tags--after"><li>JavaScript · Canvas</li><li>Web Audio</li><li>Unity 6 · C#</li><li>Game design</li></ul></div>
+  </article>
+
+  <!-- ---- More apps ---- -->
+  <div class="wrap more">
+    <p class="mono more__label"><span class="it">Altre applicazioni pubblicate</span><span class="en">Other shipped apps</span></p>
+    <div class="more__grid">
+      <a class="app rv" href="https://mariosimone2k.github.io/apps/salute/" target="_blank" rel="noopener">
+        <div class="app__shot"><img src="assets/img/salute.webp" alt="Schermata iniziale di Salute" loading="lazy" width="720" height="1558"></div>
+        <div class="app__txt">
+          <h4>Salute <i aria-hidden="true">↗</i></h4>
+          <p class="it">Coach di alimentazione e allenamento per iPhone: menu e spesa settimanali, integrazione con Apple Salute tramite Comandi Rapidi, battito dalla fotocamera con il motore di VitaCam.</p>
+          <p class="en">Nutrition and training coach for iPhone: weekly menus and shopping lists, Apple Health integration through Shortcuts, camera heart rate using the VitaCam engine.</p>
+          <ul class="tags mono"><li>TypeScript</li><li>PWA</li><li>iOS Shortcuts</li></ul>
+        </div>
+      </a>
+      <a class="app rv" href="https://mariosimone2k.github.io/MyMind/" target="_blank" rel="noopener">
+        <div class="app__shot app__shot--mark"><img src="assets/img/mymind-mark.svg" alt="" loading="lazy" width="96" height="96"><span class="mono">AES-256-GCM</span></div>
+        <div class="app__txt">
+          <h4>MyMind <i aria-hidden="true">↗</i></h4>
+          <p class="it">Quaderno clinico per psicologhe dell'età evolutiva: dati cifrati solo sul dispositivo, lettura delle foto del palinsesto con OCR locale, report per i genitori.</p>
+          <p class="en">Clinical notebook for child psychologists: encrypted on-device data, on-device OCR of schedule photos, progress reports for parents.</p>
+          <ul class="tags mono"><li>WebCrypto</li><li>Tesseract</li><li>PWA</li></ul>
+        </div>
+      </a>
+      <a class="app rv" href="https://mariosimone2k.github.io/C1-english/" target="_blank" rel="noopener">
+        <div class="app__shot"><img src="assets/img/ascent.webp" alt="Schermata iniziale di Ascent English" loading="lazy" width="720" height="1558"></div>
+        <div class="app__txt">
+          <h4>Ascent English <i aria-hidden="true">↗</i></h4>
+          <p class="it">Piano di studio giorno per giorno dall'A2 al C2: test di livello, flashcard a ripetizione spaziata, grammatica con esercizi autocorretti, funziona offline.</p>
+          <p class="en">Day-by-day study plan from A2 to C2: placement test, spaced-repetition flashcards, self-marking grammar exercises, works offline.</p>
+          <ul class="tags mono"><li>JavaScript</li><li>Service Worker</li><li>Offline</li></ul>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ---- Academic ---- -->
+  <div class="wrap academic">
+    <p class="mono more__label"><span class="it">Progetti universitari</span><span class="en">University projects</span></p>
+    <ol class="acad">
+      <li class="rv"><span class="mono">A</span><span class="it">Controllo robusto di un manipolatore planare a tre bracci: progettazione e analisi comparativa di più strategie.</span><span class="en">Robust control of a three-link planar manipulator: design and comparison of several strategies.</span></li>
+      <li class="rv"><span class="mono">B</span><span class="it">Identificazione del modello del paper “Sensorless Proprioception in Multi-DoF Dielectric Elastomer Soft Robots via System-Level Self-Sensing”.</span><span class="en">Model identification for the paper “Sensorless Proprioception in Multi-DoF Dielectric Elastomer Soft Robots via System-Level Self-Sensing”.</span></li>
+      <li class="rv"><span class="mono">C</span><span class="it">Acquisizione e valutazione di misure di capacità ad alta precisione con la scheda FDC2214.</span><span class="en">High-precision capacitance acquisition and evaluation with the FDC2214 board.</span></li>
+      <li class="rv"><span class="mono">D</span><span class="it">Ottimizzazione multi-obiettivo per ridurre gli scarti nel taglio di barre d'acciaio (programmazione lineare).</span><span class="en">Multi-objective optimisation to reduce waste when cutting steel rods (linear programming).</span></li>
+      <li class="rv"><span class="mono">E</span><span class="it">Machine learning per prevedere la stabilità delle smart grid; riconoscimento del colore con CNN e SVM.</span><span class="en">Machine learning to predict smart-grid stability; colour recognition with CNNs and SVMs.</span></li>
+      <li class="rv"><span class="mono">F</span><span class="it">Modello MATLAB/Simulink di un edificio a energia quasi zero (nZEB).</span><span class="en">MATLAB/Simulink model of a nearly zero-energy building (nZEB).</span></li>
+      <li class="rv"><span class="mono">G</span><span class="it">Tesi triennale: motore asincrono trifase controllato con inverter Siemens e PLC per un nastro trasportatore.</span><span class="en">BSc thesis: three-phase induction motor driven by a Siemens inverter and PLC for a conveyor belt.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ABOUT / PATH ============ -->
+<section class="path" id="path">
+  <div class="wrap sec-head">
+    <span class="mono idx">(02)</span>
+    <h2 class="rv"><span class="it">Percorso</span><span class="en">Background</span></h2>
+  </div>
+  <div class="wrap path__grid">
+    <figure class="portrait rv">
+      <img src="assets/img/mario.webp" alt="Ritratto di Mario Simone" width="900" height="1200" loading="lazy">
+    </figure>
+    <div class="path__body">
+      <p class="path__intro rv"><span class="it">Ho un Master in Robotica e mi sono specializzato in Cyber-Physical Systems. Cerco un ruolo in robotica, automazione industriale o sistemi autonomi, anche UAV, dove portare algoritmi avanzati su sistemi reali.</span><span class="en">I hold a Master in Robotics and specialised in Cyber-Physical Systems. I'm looking for a role in robotics, industrial automation or autonomous systems, UAVs included, where I can bring advanced algorithms onto real hardware.</span></p>
+
+      <ol class="tl">
+        <li class="rv"><time class="mono">2026</time><div><h4><span class="it">Laurea Magistrale in Ingegneria dell'Automazione</span><span class="en">MSc in Automation Engineering</span></h4><p>Politecnico di Bari · <b>110 e lode</b></p><p class="sub"><span class="it">Tesi in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span><span class="en">Thesis in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span></p></div></li>
+        <li class="rv"><time class="mono">2025</time><div><h4><span class="it">Short Master in Robotica</span><span class="en">Short Master in Robotics</span></h4><p>Politecnico di Bari · <span class="it">100 ore</span><span class="en">100 hours</span></p></div></li>
+        <li class="rv"><time class="mono">2024</time><div><h4>WeAreDevelopers World Congress</h4><p><span class="it">Berlino</span><span class="en">Berlin</span></p></div></li>
+        <li class="rv"><time class="mono">2023</time><div><h4><span class="it">Vincitore, categoria Innovazione</span><span class="en">Winner, Innovation category</span></h4><p>Ideathon OVS · Politecnico di Bari</p></div></li>
+        <li class="rv"><time class="mono">2023</time><div><h4><span class="it">Laurea Triennale in Ingegneria Informatica e dell'Automazione</span><span class="en">BSc in Computer and Automation Engineering</span></h4><p>Politecnico di Bari</p></div></li>
+        <li class="rv"><time class="mono">2017</time><div><h4>Erasmus+ KA219</h4><p><span class="it">Progetto europeo “L'effet papillon”, Polonia</span><span class="en">European project “L'effet papillon”, Poland</span></p></div></li>
+      </ol>
+
+      <div class="skills">
+        <div class="rv"><h5 class="mono"><span class="it">Controllo e robotica</span><span class="en">Control &amp; robotics</span></h5><p><span class="it">Controllo robusto, modellazione e identificazione, robotica mobile e manipolatori, ottimizzazione</span><span class="en">Robust control, modelling and identification, mobile robots and manipulators, optimisation</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Apprendimento</span><span class="en">Learning</span></h5><p><span class="it">Reinforcement learning (PPO), imitation learning, flow matching, CNN, SVM</span><span class="en">Reinforcement learning (PPO), imitation learning, flow matching, CNNs, SVMs</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Software e simulazione</span><span class="en">Software &amp; simulation</span></h5><p>Python, C/C++, MATLAB/Simulink, ROS 2, micro-ROS, Isaac Sim / Isaac Lab, TypeScript, WebXR, Docker, Git</p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Embedded e industria</span><span class="en">Embedded &amp; industrial</span></h5><p><span class="it">STM32, FreeRTOS, Raspberry Pi, PLC e inverter Siemens, stampa 3D</span><span class="en">STM32, FreeRTOS, Raspberry Pi, Siemens PLCs and inverters, 3D printing</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Lingue</span><span class="en">Languages</span></h5><p><span class="it">Italiano madrelingua, inglese B2</span><span class="en">Italian (native), English (B2)</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Certificazioni</span><span class="en">Certificates</span></h5><p>Cambridge English BULATS · EIPASS 7 <span class="it">moduli</span><span class="en">modules</span> · BLSD · <span class="it">Brevetto di bagnino di salvataggio</span><span class="en">Pool lifeguard licence</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="mono idx">(03)</span>
+    <h2 class="contact__title rv"><span class="it">Parliamone.</span><span class="en">Let's talk.</span></h2>
+    <p class="contact__lede rv"><span class="it">Per colloqui, collaborazioni o per vedere il codice di un progetto, scrivimi su LinkedIn.</span><span class="en">For interviews, collaborations or a walkthrough of any project's code, reach me on LinkedIn.</span></p>
+    <div class="contact__links rv">
+      <a class="big-link" href="https://www.linkedin.com/in/mario-simone-a57969440" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a>
+      <a class="big-link" href="https://github.com/mariosimone2k" target="_blank" rel="noopener">GitHub <i aria-hidden="true">↗</i></a>
+    </div>
+  </div>
+  <footer class="foot wrap mono">
+    <span>© 2026 Mario Simone</span>
+    <span id="clock">Matera</span>
+    <a href="#top"><span class="it">Torna su ↑</span><span class="en">Back to top ↑</span></a>
+  </footer>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/cloud.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
