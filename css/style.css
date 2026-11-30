@@ -296,6 +296,42 @@ html[lang="it"] .nav__lang [data-l="it"], html[lang="en"] .nav__lang [data-l="en
 .uni__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .uni__img video{width:100%;height:100%;object-fit:cover;display:block}
 .uni__img--contain img{object-fit:contain;padding:12px}
+.uni__img--svg{background:var(--card)}
+.svgfig{width:100%;height:100%;display:block}
+.svgfig .ln{stroke:var(--ink);fill:none;stroke-width:2;stroke-linejoin:round}
+.svgfig .mu{stroke:var(--ink-3)}
+.svgfig .ac{stroke:var(--accent)}
+.svgfig .bgf{fill:var(--card)}
+.svgfig .fl{fill:var(--ink)}
+.svgfig .fm{fill:var(--ink-3)}
+.svgfig .fm2{fill:var(--ink-2)}
+.svgfig .fa{fill:var(--accent)}
+.svgfig text{font:500 12px var(--mono);fill:var(--ink-3);letter-spacing:0}
+.svgfig text.strong{fill:var(--ink);font-weight:600}
+.svgfig .flow{stroke-dasharray:6 10;animation:svflow 1.1s linear infinite}
+.svgfig .flow.rev{animation-direction:reverse}
+@keyframes svflow{to{stroke-dashoffset:-16}}
+.svgfig .spin{animation:svspin 5s linear infinite}
+.svgfig .spin.slow{animation-duration:24s}
+@keyframes svspin{to{transform:rotate(360deg)}}
+.svgfig .charge{transform-box:fill-box;transform-origin:bottom;animation:svcharge 6s ease-in-out infinite}
+@keyframes svcharge{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.svgfig .piece{transform-box:fill-box;transform-origin:left;animation:svpiece 9s var(--ease) infinite both}
+@keyframes svpiece{0%{transform:scaleX(0);opacity:0}8%,88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.svgfig .scrap{animation:svpulse 1.8s ease-in-out infinite}
+@keyframes svpulse{50%{opacity:.35}}
+.svgfig .tilt{animation:svtilt 4s ease-in-out infinite}
+@keyframes svtilt{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.svgfig .dea-l{animation:svdeal 4s ease-in-out infinite}
+.svgfig .dea-r{animation:svdear 4s ease-in-out infinite}
+@keyframes svdeal{0%,100%{transform:scaleY(.9)}50%{transform:scaleY(1.1)}}
+@keyframes svdear{0%,100%{transform:scaleY(1.1)}50%{transform:scaleY(.9)}}
+@media (prefers-reduced-motion: reduce){ .svgfig *{animation:none !important} }
+.uni__img--arm{position:relative;background:var(--card)}
+.uni__img--arm canvas{width:100%;height:100%;display:block}
+.arm__readout,.arm__tag{position:absolute;left:14px;font-size:11px;letter-spacing:0;text-transform:none;color:var(--ink-3);white-space:pre}
+.arm__readout{bottom:10px}
+.arm__tag{top:10px}
 .uni__img--auto{aspect-ratio:auto;padding:14px 10px}
 .uni__img--auto img{height:auto;object-fit:contain}
 .uni:hover .uni__img img{transform:scale(1.03)}
