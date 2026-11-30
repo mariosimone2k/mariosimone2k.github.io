@@ -34,6 +34,7 @@
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 29V11l6 10 6-10v18M25 27.5c1.4 1.2 3.1 1.8 4.8 1.6 2-.3 3.2-1.6 3-3.4-.2-1.7-1.6-2.4-3.6-3-2.3-.7-3.8-1.5-3.8-3.6 0-1.9 1.6-3.3 3.7-3.3 1.4 0 2.7.5 3.6 1.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
   </a>
   <nav class="nav__links" aria-label="Sezioni">
+    <a href="#about"><span class="it">Chi sono</span><span class="en">About</span></a>
     <a href="#work"><span class="it">Progetti</span><span class="en">Work</span></a>
     <a href="#path"><span class="it">Percorso</span><span class="en">Background</span></a>
     <a href="#contact"><span class="it">Contatti</span><span class="en">Contact</span></a>
@@ -84,10 +85,34 @@
     <p><span class="it">web app pubblicate, utilizzabili oggi da iPhone</span><span class="en">web apps shipped and usable today on iPhone</span></p></div>
 </section>
 
+<!-- ============ ABOUT ============ -->
+<section class="path about" id="about">
+  <div class="wrap sec-head">
+    <span class="mono idx">(01)</span>
+    <h2 class="rv"><span class="it">Chi <em>sono</em></span><span class="en">About <em>me</em></span></h2>
+  </div>
+  <div class="wrap path__grid">
+    <figure class="portrait rv">
+      <img src="assets/img/mario.webp" alt="Ritratto di Mario Simone" width="900" height="1200" loading="lazy">
+    </figure>
+    <div class="path__body">
+      <p class="path__intro rv"><span class="it">Sono cresciuto in Basilicata, dove le cose si fanno con pazienza e con le mani. All'università ho imparato i modelli, il controllo e i PLC; con la tesi ci ho aggiunto l'apprendimento, e ho visto un robot imparare dalle persone che lo guidavano. Fuori dalle aule costruisco robot, stampo pezzi in 3D e scrivo le app che mi servono. Cerco un posto dove continuare a farlo, insieme a persone da cui imparare.</span><span class="en">I grew up in Basilicata, where things get done with patience and with your hands. At university I learned models, control and PLCs; my thesis added learning, and I watched a robot learn from the people driving it. Outside the classroom I build robots, 3D-print parts and write the apps I need. I'm looking for a place to keep doing that, alongside people I can learn from.</span></p>
+
+      <div class="skills">
+        <div class="rv"><h5 class="mono"><span class="it">Controllo e robotica</span><span class="en">Control &amp; robotics</span></h5><p><span class="it">Controllo robusto, modellazione e identificazione, robotica mobile e manipolatori, ottimizzazione</span><span class="en">Robust control, modelling and identification, mobile robots and manipulators, optimisation</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Apprendimento</span><span class="en">Learning</span></h5><p><span class="it">Reinforcement learning (PPO), imitation learning, flow matching, CNN, SVM</span><span class="en">Reinforcement learning (PPO), imitation learning, flow matching, CNNs, SVMs</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Software e simulazione</span><span class="en">Software &amp; simulation</span></h5><p>Python, C/C++, MATLAB/Simulink, ROS 2, micro-ROS, Isaac Sim / Isaac Lab, TypeScript, WebXR, Docker, Git</p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Embedded e industria</span><span class="en">Embedded &amp; industrial</span></h5><p><span class="it">STM32, FreeRTOS, Raspberry Pi, PLC e inverter Siemens, stampa 3D</span><span class="en">STM32, FreeRTOS, Raspberry Pi, Siemens PLCs and inverters, 3D printing</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Lingue</span><span class="en">Languages</span></h5><p><span class="it">Italiano madrelingua, inglese B2</span><span class="en">Italian (native), English (B2)</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ WORK ============ -->
 <section class="work" id="work">
   <div class="wrap sec-head">
-    <span class="mono idx">(01)</span>
+    <span class="mono idx">(02)</span>
     <h2 class="rv"><span class="it">Progetti <em>selezionati</em></span><span class="en">Selected <em>work</em></span></h2>
     <p class="sec-head__note rv"><span class="it">Video, numeri e schermate dei progetti. Il codice è privato: te lo mostro volentieri in un colloquio.</span><span class="en">Videos, numbers and screenshots. The code is private; I'm glad to walk you through it in an interview.</span></p>
   </div>
@@ -137,11 +162,52 @@
     </div>
   </article>
 
-  <!-- ---- 02 Line follower ---- -->
+  <!-- ---- 02 BSc thesis ---- -->
+  <article class="case" id="bsc">
+    <div class="wrap">
+      <header class="case__head case__head--wide">
+        <p class="case__meta mono"><span>02</span><span class="it">Tesi triennale · Politecnico di Bari · 2023</span><span class="en">BSc thesis · Politecnico di Bari · 2023</span></p>
+        <h3 class="rv"><span class="it">Un nastro trasportatore governato da PLC e inverter Siemens</span><span class="en">A conveyor belt run by a Siemens PLC and inverter</span></h3>
+        <div class="case__body case__body--wide rv">
+          <p class="it">La tesi in macchine elettriche con cui ho chiuso la triennale: un banco di laboratorio che simula un nastro trasportatore industriale. Il PLC legge i sensori, decide e comanda il motore attraverso l'inverter, mentre un pannello operatore mostra tutto in tempo reale.</p>
+          <p class="en">The electrical-machines thesis that closed my BSc: a lab bench that simulates an industrial conveyor belt. The PLC reads the sensors, decides and drives the motor through the inverter, while an operator panel shows everything in real time.</p>
+        </div>
+      </header>
+
+      <figure class="hero-shot hero-shot--video hero-shot--wide rv">
+        <video data-autoplay muted loop playsinline preload="none" poster="assets/img/bsc-conveyor.webp" src="assets/video/bsc-conveyor.mp4" aria-label="Il banco in funzione: contattiera dei sensori, inverter, motori e pannello HMI"></video>
+        <figcaption class="mono"><span class="it">Il banco in funzione: contattiera dei sensori, inverter a 1200 giri/min, motori e pannello HMI · video accelerato 1,5×</span><span class="en">The bench running: sensor switch board, inverter at 1200 rpm, motors and HMI panel · 1.5× speed</span></figcaption>
+      </figure>
+
+      <div class="case__cols">
+        <div class="case__body rv">
+          <ul class="ticks">
+            <li><span class="it">PLC Siemens S7-1200 (CPU 1215C DC/DC/DC, 14 ingressi e 10 uscite) programmato in ladder.</span><span class="en">Siemens S7-1200 PLC (CPU 1215C DC/DC/DC, 14 inputs and 10 outputs) programmed in ladder.</span></li>
+            <li><span class="it">Inverter Sinamics CU250S-2PN che comanda un motore asincrono trifase da 1500 giri/min.</span><span class="en">Sinamics CU250S-2PN inverter driving a 1500 rpm three-phase induction motor.</span></li>
+            <li><span class="it">Sensori simulati con una contattiera: posizione, lunghezza, peso e colore degli oggetti, tempo di scansione e conteggio per colore.</span><span class="en">Sensors simulated with a switch board: each object's position, length, weight and colour, scan time and per-colour count.</span></li>
+            <li><span class="it">Pannello SIMATIC HMI KTP700 Basic pensato per un operatore non esperto: luci di stato, colore e peso dell'oggetto, contatori per colore e tempo senza nuovi oggetti.</span><span class="en">SIMATIC HMI KTP700 Basic panel designed for a non-expert operator: status lights, object colour and weight, per-colour counters and idle time.</span></li>
+          </ul>
+          <ul class="tags mono"><li>S7-1200 · Ladder</li><li>Sinamics CU250S</li><li>HMI KTP700</li><li><span class="it">Motore asincrono</span><span class="en">Induction motor</span></li></ul>
+        </div>
+        <figure class="case__photo rv">
+          <img src="assets/img/bsc-bench.webp" alt="Il banco di laboratorio con contattiera, alimentatori, PLC, inverter e motori" width="1800" height="831" loading="lazy">
+          <figcaption class="mono"><span class="it">Il banco di laboratorio</span><span class="en">The lab bench</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="shots shots--3 rv">
+        <figure><img src="assets/img/bsc-hmi-welcome.webp" alt="Pannello HMI: schermata di benvenuto" width="939" height="733" loading="lazy"><figcaption class="mono"><span class="it">HMI · benvenuto</span><span class="en">HMI · welcome</span></figcaption></figure>
+        <figure><img src="assets/img/bsc-hmi-signal.webp" alt="Pannello HMI: luci di stato, colore rilevato e peso in grammi" width="935" height="726" loading="lazy"><figcaption class="mono"><span class="it">HMI · stato, colore e peso</span><span class="en">HMI · status, colour and weight</span></figcaption></figure>
+        <figure><img src="assets/img/bsc-hmi-counters.webp" alt="Pannello HMI: contatori degli oggetti per colore e tempo senza nuovi oggetti" width="930" height="729" loading="lazy"><figcaption class="mono"><span class="it">HMI · contatori e temporizzatore</span><span class="en">HMI · counters and timer</span></figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---- 03 Line follower ---- -->
   <article class="case" id="linefollower">
     <div class="wrap">
       <header class="case__head case__head--wide">
-        <p class="case__meta mono"><span>02</span><span class="it">Robotica embedded · progetto in tre · 2026</span><span class="en">Embedded robotics · team of three · 2026</span></p>
+        <p class="case__meta mono"><span>03</span><span class="it">Robotica embedded · progetto in tre · 2026</span><span class="en">Embedded robotics · team of three · 2026</span></p>
         <h3 class="rv"><span class="it">Un line follower costruito da zero, con micro-ROS</span><span class="en">A line follower built from scratch, with micro-ROS</span></h3>
         <div class="case__body case__body--wide rv">
           <p class="it">Un robot costruito in tre, dal telaio al firmware. Abbiamo disegnato il telaio in OpenSCAD e l'abbiamo stampato in 3D, saldato i cablaggi a mano, scritto il firmware e tracciato i circuiti con il nastro isolante sul pavimento. Poi l'abbiamo fatto girare finché non è rimasto sulla linea.</p>
@@ -197,92 +263,6 @@
 
     </div>
   </article>
-
-  <!-- ---- 03 VitaCam ---- -->
-  <article class="case" id="vitacam">
-    <div class="wrap case__grid case__grid--rev">
-      <header class="case__head">
-        <p class="case__meta mono"><span>03</span><span class="it">Computer vision · 2026</span><span class="en">Computer vision · 2026</span></p>
-        <h3 class="rv"><span class="it">VitaCam: misure senza contatto da una telecamera</span><span class="en">VitaCam: contactless measurements from a camera</span></h3>
-        <div class="case__body rv">
-          <p class="it">È nata da una domanda semplice: quanto si può misurare con la telecamera che abbiamo già in tasca? È una web app che gira tutta sul dispositivo, su iPhone e su PC, e il video non lascia mai il telefono.</p>
-          <p class="en">It started from a simple question: how much can you measure with the camera already in your pocket? It's a web app that runs entirely on-device, on iPhone and desktop, and video never leaves the phone.</p>
-          <ul class="ticks">
-            <li><span class="it"><b>rPPG</b>: frequenza cardiaca dalle variazioni di colore del volto (GREEN, CHROM, POS) con indice di qualità del segnale. Errore medio di 1,4 BPM sul dataset MCD-rPPG.</span><span class="en"><b>rPPG</b>: heart rate from facial colour changes (GREEN, CHROM, POS) with a signal-quality index. 1.4 BPM mean error on the MCD-rPPG dataset.</span></li>
-            <li><span class="it"><b>TapScore</b>: valutazione oggettiva del finger tapping, validata con riprese a 240 fps.</span><span class="en"><b>TapScore</b>: objective finger-tapping assessment, validated against 240 fps footage.</span></li>
-            <li><span class="it">Validazione con un protocollo scritto prima dei test: pagina di riferimento sincronizzata con l'orologio dei dispositivi e saturimetro come confronto. Processo ispirato a IEC 62304, analisi dei rischi ispirata a ISO 14971.</span><span class="en">Validation against a protocol written before testing: a reference page synced to the devices' clock and a pulse oximeter as ground truth. Process inspired by IEC 62304, risk analysis inspired by ISO 14971.</span></li>
-          </ul>
-          <ul class="tags mono"><li>TypeScript</li><li>MediaPipe</li><li>Signal processing</li><li>Python · pytest</li><li>CI</li></ul>
-          <a class="btn" href="https://mariosimone2k.github.io/apps/VitaCam/" target="_blank" rel="noopener"><span class="it">Apri la demo</span><span class="en">Open the demo</span><i aria-hidden="true">↗</i></a>
-        </div>
-      </header>
-      <div class="case__media stack rv">
-        <img class="stack__a" src="assets/img/vitacam-home.webp" alt="Schermata principale di VitaCam con i moduli" loading="lazy" width="1100" height="760">
-        <img class="stack__b" src="assets/img/vitacam-reference.webp" alt="Pagina di riferimento per il protocollo di validazione rPPG" loading="lazy" width="1100" height="760">
-        <img class="stack__c phone" src="assets/img/vitacam-mobile.webp" alt="VitaCam su iPhone" loading="lazy" width="720" height="1558">
-      </div>
-    </div>
-  </article>
-
-  <!-- ---- 04 Game ---- -->
-  <article class="case case--game" id="maggio">
-    <div class="wrap">
-      <header class="case__head case__head--wide">
-        <p class="case__meta mono"><span>04</span><span class="it">Game design · in sviluppo</span><span class="en">Game design · in progress</span></p>
-        <h3 class="rv"><span class="it">Il Maggio di Accettura, un videogioco per iPhone</span><span class="en">Il Maggio di Accettura, an iPhone game</span></h3>
-        <div class="case__body case__body--wide rv">
-          <p class="it">Il Maggio di Accettura è una festa della mia terra: un cerro tagliato nel bosco, portato in paese con i buoi, unito a una cima di agrifoglio e poi scalato a mani nude. Volevo che anche chi non c'è mai stato potesse viverla, almeno un po'. Nove fasi giocabili, illustrazioni e musica originali generate via codice; la versione definitiva è in sviluppo su Unity 6.</p>
-          <p class="en">Il Maggio di Accettura is a festival from the land I come from: an oak felled in the woods, hauled into town by oxen, joined to a holly crown and then climbed bare-handed. I wanted people who have never been there to live it too, at least a little. Nine playable phases, original art and music generated in code; the full version is in development in Unity 6.</p>
-        </div>
-      </header>
-    </div>
-    <div class="gallery" id="gallery">
-      <div class="gallery__track" id="galleryTrack">
-        <figure><img src="assets/img/maggio-menu.webp" alt="Menu del gioco con le nove fasi" loading="lazy" width="720" height="1558"><figcaption class="mono">00 · Menu</figcaption></figure>
-        <figure><img src="assets/img/maggio-taglio.webp" alt="Fase 1, il taglio del cerro" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">01 · Il taglio</span><span class="en">01 · The felling</span></figcaption></figure>
-        <figure><img src="assets/img/maggio-trasporto.webp" alt="Fase 2, il trasporto con i buoi" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">02 · Il trasporto</span><span class="en">02 · The haul</span></figcaption></figure>
-        <figure><img src="assets/img/maggio-cima.webp" alt="Fase 4, la cima portata a spalla" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">04 · La cima</span><span class="en">04 · The crown</span></figcaption></figure>
-        <figure><img src="assets/img/maggio-innesto.webp" alt="Fase 5, l'innesto in piazza" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">05 · L'innesto</span><span class="en">05 · The joining</span></figcaption></figure>
-        <figure><img src="assets/img/maggio-scalata.webp" alt="Fase 8, la scalata del Maggio" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">08 · La scalata</span><span class="en">08 · The climb</span></figcaption></figure>
-        <figure><img src="assets/img/maggio-fuochi.webp" alt="Fase 9, i fuochi al tratturo" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">09 · I fuochi</span><span class="en">09 · Fireworks</span></figcaption></figure>
-      </div>
-    </div>
-    <div class="wrap"><ul class="tags mono tags--after"><li>JavaScript · Canvas</li><li>Web Audio</li><li>Unity 6 · C#</li><li>Game design</li></ul></div>
-  </article>
-
-  <!-- ---- More apps ---- -->
-  <div class="wrap more">
-    <p class="mono more__label"><span class="it">Altre applicazioni pubblicate</span><span class="en">Other shipped apps</span></p>
-    <div class="more__grid">
-      <a class="app rv" href="https://mariosimone2k.github.io/apps/salute/" target="_blank" rel="noopener">
-        <div class="app__shot"><img src="assets/img/salute.webp" alt="Salute, la schermata Oggi con calorie, anelli di attività e prossimo pasto" loading="lazy" width="780" height="1040"></div>
-        <div class="app__txt">
-          <h4>Salute <i aria-hidden="true">↗</i></h4>
-          <p class="it">Coach di alimentazione e allenamento per iPhone: menu e spesa settimanali, integrazione con Apple Salute tramite Comandi Rapidi, battito dalla fotocamera con il motore di VitaCam.</p>
-          <p class="en">Nutrition and training coach for iPhone: weekly menus and shopping lists, Apple Health integration through Shortcuts, camera heart rate using the VitaCam engine.</p>
-          <ul class="tags mono"><li>TypeScript</li><li>PWA</li><li>iOS Shortcuts</li></ul>
-        </div>
-      </a>
-      <a class="app rv" href="https://mariosimone2k.github.io/MyMind/" target="_blank" rel="noopener">
-        <div class="app__shot"><img src="assets/img/mymind-child.webp" alt="Scheda di un bambino in MyMind, con dati di esempio" loading="lazy" width="780" height="1040"><span class="app__badge mono"><span class="it">Dati di esempio</span><span class="en">Sample data</span></span></div>
-        <div class="app__txt">
-          <h4>MyMind <i aria-hidden="true">↗</i></h4>
-          <p class="it">Quaderno clinico per psicologhe dell'età evolutiva: dati cifrati solo sul dispositivo, lettura delle foto del palinsesto con OCR locale, report per i genitori.</p>
-          <p class="en">Clinical notebook for child psychologists: encrypted on-device data, on-device OCR of schedule photos, progress reports for parents.</p>
-          <ul class="tags mono"><li>WebCrypto</li><li>Tesseract</li><li>PWA</li></ul>
-        </div>
-      </a>
-      <a class="app rv" href="https://mariosimone2k.github.io/C1-english/" target="_blank" rel="noopener">
-        <div class="app__shot"><img src="assets/img/ascent.webp" alt="Ascent English, il piano del giorno con il percorso tra i livelli" loading="lazy" width="780" height="1040"></div>
-        <div class="app__txt">
-          <h4>Ascent English <i aria-hidden="true">↗</i></h4>
-          <p class="it">Piano di studio giorno per giorno dall'A2 al C2: test di livello, flashcard a ripetizione spaziata, grammatica con esercizi autocorretti, funziona offline.</p>
-          <p class="en">Day-by-day study plan from A2 to C2: placement test, spaced-repetition flashcards, self-marking grammar exercises, works offline.</p>
-          <ul class="tags mono"><li>JavaScript</li><li>Service Worker</li><li>Offline</li></ul>
-        </div>
-      </a>
-    </div>
-  </div>
 
   <!-- ---- Academic ---- -->
   <div class="wrap academic">
@@ -389,32 +369,110 @@
           <ul class="uni__nums mono"><li>NARX</li><li>MATLAB</li></ul>
         </div>
       </article>
-      <article class="uni rv">
-        <figure class="uni__img"><video data-autoplay muted loop playsinline preload="none" poster="assets/img/bsc-conveyor.webp" src="assets/video/bsc-conveyor.mp4" aria-label="Il banco di prova: contattiera dei sensori, inverter Sinamics a 1200 giri al minuto, motori in rotazione e pannello HMI"></video></figure>
-        <div class="uni__body">
-          <p class="uni__meta mono"><span><span class="it">Laurea triennale · 2023</span><span class="en">BSc thesis · 2023</span></span><span class="uni__who"><span class="it">Individuale</span><span class="en">Solo</span></span></p>
-          <h4><span class="it">Un nastro trasportatore con PLC e inverter Siemens</span><span class="en">A conveyor belt with a Siemens PLC and inverter</span></h4>
-          <p><span class="it">Al banco di laboratorio: un PLC S7-1200 programmato in ladder comanda, tramite un inverter Sinamics, un motore asincrono trifase, mentre i sensori, simulati con una contattiera, rilevano posizione, lunghezza, peso e colore degli oggetti. Sul pannello HMI l'operatore vede colori, pesi e contatori per colore.</span><span class="en">On the lab bench: an S7-1200 PLC programmed in ladder drives a three-phase induction motor through a Sinamics inverter, while sensors, simulated with a switch board, read each object's position, length, weight and colour. The HMI panel shows colours, weights and per-colour counters.</span></p>
-          <ul class="uni__nums mono"><li>S7-1200 · Ladder</li><li>Sinamics CU250S</li><li>HMI KTP700</li></ul>
-        </div>
-      </article>
     </div>
   </div>
+
+  <!-- ---- Free time ---- -->
+  <div class="wrap group-head">
+    <p class="mono more__label"><span class="it">Nel tempo libero</span><span class="en">In my spare time</span></p>
+    <p class="academic__note"><span class="it">Progetti personali, nati dalla curiosità: web app pubblicate e un videogioco.</span><span class="en">Personal projects born out of curiosity: shipped web apps and a video game.</span></p>
+  </div>
+
+  <!-- ---- 04 VitaCam ---- -->
+  <article class="case" id="vitacam">
+    <div class="wrap case__grid case__grid--rev">
+      <header class="case__head">
+        <p class="case__meta mono"><span>04</span><span class="it">Computer vision · 2026</span><span class="en">Computer vision · 2026</span></p>
+        <h3 class="rv"><span class="it">VitaCam: misure senza contatto da una telecamera</span><span class="en">VitaCam: contactless measurements from a camera</span></h3>
+        <div class="case__body rv">
+          <p class="it">È nata da una domanda semplice: quanto si può misurare con la telecamera che abbiamo già in tasca? È una web app che gira tutta sul dispositivo, su iPhone e su PC, e il video non lascia mai il telefono.</p>
+          <p class="en">It started from a simple question: how much can you measure with the camera already in your pocket? It's a web app that runs entirely on-device, on iPhone and desktop, and video never leaves the phone.</p>
+          <ul class="ticks">
+            <li><span class="it"><b>rPPG</b>: frequenza cardiaca dalle variazioni di colore del volto (GREEN, CHROM, POS) con indice di qualità del segnale. Errore medio di 1,4 BPM sul dataset MCD-rPPG.</span><span class="en"><b>rPPG</b>: heart rate from facial colour changes (GREEN, CHROM, POS) with a signal-quality index. 1.4 BPM mean error on the MCD-rPPG dataset.</span></li>
+            <li><span class="it"><b>TapScore</b>: valutazione oggettiva del finger tapping, validata con riprese a 240 fps.</span><span class="en"><b>TapScore</b>: objective finger-tapping assessment, validated against 240 fps footage.</span></li>
+            <li><span class="it">Validazione con un protocollo scritto prima dei test: pagina di riferimento sincronizzata con l'orologio dei dispositivi e saturimetro come confronto. Processo ispirato a IEC 62304, analisi dei rischi ispirata a ISO 14971.</span><span class="en">Validation against a protocol written before testing: a reference page synced to the devices' clock and a pulse oximeter as ground truth. Process inspired by IEC 62304, risk analysis inspired by ISO 14971.</span></li>
+          </ul>
+          <ul class="tags mono"><li>TypeScript</li><li>MediaPipe</li><li>Signal processing</li><li>Python · pytest</li><li>CI</li></ul>
+          <a class="btn" href="https://mariosimone2k.github.io/apps/VitaCam/" target="_blank" rel="noopener"><span class="it">Apri la demo</span><span class="en">Open the demo</span><i aria-hidden="true">↗</i></a>
+        </div>
+      </header>
+      <div class="case__media stack rv">
+        <img class="stack__a" src="assets/img/vitacam-home.webp" alt="Schermata principale di VitaCam con i moduli" loading="lazy" width="1100" height="760">
+        <img class="stack__b" src="assets/img/vitacam-reference.webp" alt="Pagina di riferimento per il protocollo di validazione rPPG" loading="lazy" width="1100" height="760">
+        <img class="stack__c phone" src="assets/img/vitacam-mobile.webp" alt="VitaCam su iPhone" loading="lazy" width="720" height="1558">
+      </div>
+    </div>
+  </article>
+
+  <!-- ---- 05 Game ---- -->
+  <article class="case case--game" id="maggio">
+    <div class="wrap">
+      <header class="case__head case__head--wide">
+        <p class="case__meta mono"><span>05</span><span class="it">Game design · in sviluppo</span><span class="en">Game design · in progress</span></p>
+        <h3 class="rv"><span class="it">Il Maggio di Accettura, un videogioco per iPhone</span><span class="en">Il Maggio di Accettura, an iPhone game</span></h3>
+        <div class="case__body case__body--wide rv">
+          <p class="it">Il Maggio di Accettura è una festa della mia terra: un cerro tagliato nel bosco, portato in paese con i buoi, unito a una cima di agrifoglio e poi scalato a mani nude. Volevo che anche chi non c'è mai stato potesse viverla, almeno un po'. Nove fasi giocabili, illustrazioni e musica originali generate via codice; la versione definitiva è in sviluppo su Unity 6.</p>
+          <p class="en">Il Maggio di Accettura is a festival from the land I come from: an oak felled in the woods, hauled into town by oxen, joined to a holly crown and then climbed bare-handed. I wanted people who have never been there to live it too, at least a little. Nine playable phases, original art and music generated in code; the full version is in development in Unity 6.</p>
+        </div>
+      </header>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="gallery__track" id="galleryTrack">
+        <figure><img src="assets/img/maggio-menu.webp" alt="Menu del gioco con le nove fasi" loading="lazy" width="720" height="1558"><figcaption class="mono">00 · Menu</figcaption></figure>
+        <figure><img src="assets/img/maggio-taglio.webp" alt="Fase 1, il taglio del cerro" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">01 · Il taglio</span><span class="en">01 · The felling</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-trasporto.webp" alt="Fase 2, il trasporto con i buoi" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">02 · Il trasporto</span><span class="en">02 · The haul</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-cima.webp" alt="Fase 4, la cima portata a spalla" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">04 · La cima</span><span class="en">04 · The crown</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-innesto.webp" alt="Fase 5, l'innesto in piazza" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">05 · L'innesto</span><span class="en">05 · The joining</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-scalata.webp" alt="Fase 8, la scalata del Maggio" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">08 · La scalata</span><span class="en">08 · The climb</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-fuochi.webp" alt="Fase 9, i fuochi al tratturo" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">09 · I fuochi</span><span class="en">09 · Fireworks</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="wrap"><ul class="tags mono tags--after"><li>JavaScript · Canvas</li><li>Web Audio</li><li>Unity 6 · C#</li><li>Game design</li></ul></div>
+  </article>
+
+  <!-- ---- More apps ---- -->
+  <div class="wrap more">
+    <p class="mono more__label"><span class="it">Altre applicazioni pubblicate</span><span class="en">Other shipped apps</span></p>
+    <div class="more__grid">
+      <a class="app rv" href="https://mariosimone2k.github.io/apps/salute/" target="_blank" rel="noopener">
+        <div class="app__shot"><img src="assets/img/salute.webp" alt="Salute, la schermata Oggi con calorie, anelli di attività e prossimo pasto" loading="lazy" width="780" height="1040"></div>
+        <div class="app__txt">
+          <h4>Salute <i aria-hidden="true">↗</i></h4>
+          <p class="it">Coach di alimentazione e allenamento per iPhone: menu e spesa settimanali, integrazione con Apple Salute tramite Comandi Rapidi, battito dalla fotocamera con il motore di VitaCam.</p>
+          <p class="en">Nutrition and training coach for iPhone: weekly menus and shopping lists, Apple Health integration through Shortcuts, camera heart rate using the VitaCam engine.</p>
+          <ul class="tags mono"><li>TypeScript</li><li>PWA</li><li>iOS Shortcuts</li></ul>
+        </div>
+      </a>
+      <a class="app rv" href="https://mariosimone2k.github.io/MyMind/" target="_blank" rel="noopener">
+        <div class="app__shot"><img src="assets/img/mymind-child.webp" alt="Scheda di un bambino in MyMind, con dati di esempio" loading="lazy" width="780" height="1040"><span class="app__badge mono"><span class="it">Dati di esempio</span><span class="en">Sample data</span></span></div>
+        <div class="app__txt">
+          <h4>MyMind <i aria-hidden="true">↗</i></h4>
+          <p class="it">Quaderno clinico per psicologhe dell'età evolutiva: dati cifrati solo sul dispositivo, lettura delle foto del palinsesto con OCR locale, report per i genitori.</p>
+          <p class="en">Clinical notebook for child psychologists: encrypted on-device data, on-device OCR of schedule photos, progress reports for parents.</p>
+          <ul class="tags mono"><li>WebCrypto</li><li>Tesseract</li><li>PWA</li></ul>
+        </div>
+      </a>
+      <a class="app rv" href="https://mariosimone2k.github.io/C1-english/" target="_blank" rel="noopener">
+        <div class="app__shot"><img src="assets/img/ascent.webp" alt="Ascent English, il piano del giorno con il percorso tra i livelli" loading="lazy" width="780" height="1040"></div>
+        <div class="app__txt">
+          <h4>Ascent English <i aria-hidden="true">↗</i></h4>
+          <p class="it">Piano di studio giorno per giorno dall'A2 al C2: test di livello, flashcard a ripetizione spaziata, grammatica con esercizi autocorretti, funziona offline.</p>
+          <p class="en">Day-by-day study plan from A2 to C2: placement test, spaced-repetition flashcards, self-marking grammar exercises, works offline.</p>
+          <ul class="tags mono"><li>JavaScript</li><li>Service Worker</li><li>Offline</li></ul>
+        </div>
+      </a>
+    </div>
+  </div>
+
 </section>
 
-<!-- ============ ABOUT / PATH ============ -->
-<section class="path" id="path">
+<!-- ============ PATH ============ -->
+<section class="path path--timeline" id="path">
   <div class="wrap sec-head">
-    <span class="mono idx">(02)</span>
+    <span class="mono idx">(03)</span>
     <h2 class="rv"><span class="it">Percorso</span><span class="en">Background</span></h2>
   </div>
-  <div class="wrap path__grid">
-    <figure class="portrait rv">
-      <img src="assets/img/mario.webp" alt="Ritratto di Mario Simone" width="900" height="1200" loading="lazy">
-    </figure>
-    <div class="path__body">
-      <p class="path__intro rv"><span class="it">Sono cresciuto in Basilicata, dove le cose si fanno con pazienza e con le mani. All'università ho imparato i modelli, il controllo e i PLC; con la tesi ci ho aggiunto l'apprendimento, e ho visto un robot imparare dalle persone che lo guidavano. Fuori dalle aule costruisco robot, stampo pezzi in 3D e scrivo le app che mi servono. Cerco un posto dove continuare a farlo, insieme a persone da cui imparare.</span><span class="en">I grew up in Basilicata, where things get done with patience and with your hands. At university I learned models, control and PLCs; my thesis added learning, and I watched a robot learn from the people driving it. Outside the classroom I build robots, 3D-print parts and write the apps I need. I'm looking for a place to keep doing that, alongside people I can learn from.</span></p>
-
+  <div class="wrap path__timeline">
       <ol class="tl">
         <li class="rv"><time class="mono">2026</time><div><h4><span class="it">Laurea Magistrale in Ingegneria dell'Automazione</span><span class="en">MSc in Automation Engineering</span></h4><p>Politecnico di Bari · <b>110 e lode</b></p><p class="sub"><span class="it">Tesi in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span><span class="en">Thesis in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span></p></div></li>
         <li class="rv"><time class="mono">2025</time><div><h4><span class="it">Short Master in Robotica</span><span class="en">Short Master in Robotics</span></h4><p>Politecnico di Bari · <span class="it">100 ore</span><span class="en">100 hours</span></p></div></li>
@@ -423,23 +481,16 @@
         <li class="rv"><time class="mono">2023</time><div><h4><span class="it">Laurea Triennale in Ingegneria Informatica e dell'Automazione</span><span class="en">BSc in Computer and Automation Engineering</span></h4><p>Politecnico di Bari</p></div></li>
         <li class="rv"><time class="mono">2017</time><div><h4>Erasmus+ KA219</h4><p><span class="it">Progetto europeo “L'effet papillon”, Polonia</span><span class="en">European project “L'effet papillon”, Poland</span></p></div></li>
       </ol>
-
-      <div class="skills">
-        <div class="rv"><h5 class="mono"><span class="it">Controllo e robotica</span><span class="en">Control &amp; robotics</span></h5><p><span class="it">Controllo robusto, modellazione e identificazione, robotica mobile e manipolatori, ottimizzazione</span><span class="en">Robust control, modelling and identification, mobile robots and manipulators, optimisation</span></p></div>
-        <div class="rv"><h5 class="mono"><span class="it">Apprendimento</span><span class="en">Learning</span></h5><p><span class="it">Reinforcement learning (PPO), imitation learning, flow matching, CNN, SVM</span><span class="en">Reinforcement learning (PPO), imitation learning, flow matching, CNNs, SVMs</span></p></div>
-        <div class="rv"><h5 class="mono"><span class="it">Software e simulazione</span><span class="en">Software &amp; simulation</span></h5><p>Python, C/C++, MATLAB/Simulink, ROS 2, micro-ROS, Isaac Sim / Isaac Lab, TypeScript, WebXR, Docker, Git</p></div>
-        <div class="rv"><h5 class="mono"><span class="it">Embedded e industria</span><span class="en">Embedded &amp; industrial</span></h5><p><span class="it">STM32, FreeRTOS, Raspberry Pi, PLC e inverter Siemens, stampa 3D</span><span class="en">STM32, FreeRTOS, Raspberry Pi, Siemens PLCs and inverters, 3D printing</span></p></div>
-        <div class="rv"><h5 class="mono"><span class="it">Lingue</span><span class="en">Languages</span></h5><p><span class="it">Italiano madrelingua, inglese B2</span><span class="en">Italian (native), English (B2)</span></p></div>
+      <div class="certs">
         <div class="rv"><h5 class="mono"><span class="it">Certificazioni</span><span class="en">Certificates</span></h5><p>Cambridge English BULATS · EIPASS 7 <span class="it">moduli</span><span class="en">modules</span> · BLSD · <span class="it">Brevetto di bagnino di salvataggio</span><span class="en">Pool lifeguard licence</span></p></div>
       </div>
-    </div>
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <span class="mono idx">(03)</span>
+    <span class="mono idx">(04)</span>
     <h2 class="contact__title rv"><span class="it">Parliamone.</span><span class="en">Let's talk.</span></h2>
     <p class="contact__lede rv"><span class="it">Hai un robot da far camminare, un impianto da far funzionare meglio o un'idea da provare? Scrivimi su LinkedIn: ne parlo sempre volentieri.</span><span class="en">Got a robot that needs to walk, a plant that should run better, or an idea worth trying? Message me on LinkedIn: I'm always glad to talk about it.</span></p>
     <div class="contact__links rv">
