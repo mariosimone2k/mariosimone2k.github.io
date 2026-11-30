@@ -60,8 +60,8 @@
       <span class="ln"><span><em>Simone</em></span></span>
     </h1>
     <div class="hero__lede">
-      <p class="it">Ingegnere dell'automazione. Costruisco robot e insegno loro a muoversi, dalla simulazione fino al mondo reale. La parte che preferisco è quando qualcosa non funziona e devo capire il motivo.</p>
-      <p class="en">Automation engineer. I build robots and teach them to move, from simulation all the way to the real world. My favourite part is when something doesn't work and I have to figure out why.</p>
+      <p class="it">Ingegnere dell'automazione. Costruisco robot e insegno loro a muoversi, dalla simulazione fino al mondo reale. E non mi fermo finché non funzionano davvero.</p>
+      <p class="en">Automation engineer. I build robots and teach them to move, from simulation all the way to the real world. And I don't stop until they really work.</p>
     </div>
     <dl class="hero__meta mono">
       <div><dt><span class="it">Formazione</span><span class="en">Education</span></dt><dd><span class="it">LM Ing. Automazione, 110L</span><span class="en">MSc Automation Eng., 110 cum laude</span></dd></div>
@@ -121,13 +121,13 @@
           <p class="kpis__title mono"><span class="it">Risultati in simulazione</span><span class="en">Results in simulation</span></p>
           <div class="kpi"><span class="mono"><span class="it">Camminata · 2048 comandi casuali</span><span class="en">Walking · 2048 random commands</span></span><b>0,91–0,96 <small class="soft">gain</small></b><p><span class="it">su tutti e quattro i canali, beccheggio a 0,8°, nessuna caduta</span><span class="en">on all four channels, 0.8° pitch error, zero falls</span></p></div>
           <div class="kpi"><span class="mono"><span class="it">Pose di ispezione consecutive</span><span class="en">Consecutive inspection poses</span></span><b>4/4 <small class="soft">6–8 cm</small></b><p><span class="it">errore di beccheggio sotto 2,5°, anche a +20° di inclinazione</span><span class="en">pitch error below 2.5°, including +20° tilt goals</span></p></div>
-          <div class="kpi"><span class="mono"><span class="it">Scena bimodale · due rotte valide</span><span class="en">Bimodal scene · two valid routes</span></span><b>CFM 18/20 <i>·</i> BC 1/20</b><p><span class="it">il BC media le due rotte e finisce sull'ostacolo; il CFM ne sceglie una</span><span class="en">BC averages the two routes into the obstacle; CFM commits to one</span></p></div>
+          
           <div class="kpi"><span class="mono"><span class="it">Demo umane · 100 circuiti mai visti</span><span class="en">Human demos · 100 unseen circuits</span></span><b>BC 71% <i>·</i> CFM 60%</b><p><span class="it">differenza non significativa (McNemar, p = 0,13): sui dati reali il vantaggio del CFM sparisce</span><span class="en">not significant (McNemar, p = 0.13): on human data the CFM advantage disappears</span></p></div>
         </div>
       </div>
 
       <div class="shots rv">
-        <figure><img src="assets/img/go2-vr.webp" alt="Vista dell'operatore nel visore: nuvola di punti del magazzino" width="1280" height="800" loading="lazy"><figcaption class="mono"><span class="it">Cosa vede l'operatore nel visore</span><span class="en">What the operator sees in the headset</span></figcaption></figure>
+        <figure><img src="assets/img/go2-mesh.webp" alt="Vista dell'operatore: l'ambiente ricostruito come mesh attorno al Go2" width="1376" height="744" loading="lazy"><figcaption class="mono"><span class="it">La vista dell'operatore, con l'ambiente ricostruito come mesh</span><span class="en">The operator's view, with the environment rebuilt as a mesh</span></figcaption></figure>
         <figure><img src="assets/img/go2-pitch.webp" alt="Il Go2 inclina il corpo di 20 gradi verso l'alto" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Inclinazione del corpo a +20°</span><span class="en">Body pitch at +20°</span></figcaption></figure>
         <figure><img src="assets/img/go2-walking.webp" alt="Il Go2 cammina tra gli ostacoli verso un checkpoint" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Navigazione tra gli ostacoli</span><span class="en">Navigating between obstacles</span></figcaption></figure>
         <figure><img src="assets/img/go2-warehouse.webp" alt="Panoramica del magazzino simulato con ostacoli" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Il magazzino simulato</span><span class="en">The simulated warehouse</span></figcaption></figure>
@@ -375,13 +375,13 @@
           <ul class="uni__nums mono"><li>NARX</li><li>MATLAB</li></ul>
         </div>
       </article>
-      <article class="uni rv uni--noimg">
-        
+      <article class="uni rv">
+        <figure class="uni__img"><video data-autoplay muted loop playsinline preload="none" poster="assets/img/bsc-conveyor.webp" src="assets/video/bsc-conveyor.mp4" aria-label="Il banco di prova: contattiera dei sensori, inverter Sinamics a 1200 giri al minuto, motori in rotazione e pannello HMI"></video></figure>
         <div class="uni__body">
           <p class="uni__meta mono"><span><span class="it">Laurea triennale · 2023</span><span class="en">BSc thesis · 2023</span></span><span class="uni__who"><span class="it">Individuale</span><span class="en">Solo</span></span></p>
           <h4><span class="it">Un nastro trasportatore con PLC e inverter Siemens</span><span class="en">A conveyor belt with a Siemens PLC and inverter</span></h4>
-          <p><span class="it">Tesi in macchine elettriche: controllo di un motore asincrono trifase con inverter Siemens e PLC per la movimentazione di un nastro trasportatore.</span><span class="en">Thesis in electrical machines: controlling a three-phase induction motor with a Siemens inverter and PLC to drive a conveyor belt.</span></p>
-          <ul class="uni__nums mono"><li>PLC</li><li>Siemens</li></ul>
+          <p><span class="it">Al banco di laboratorio: un PLC S7-1200 programmato in ladder comanda, tramite un inverter Sinamics, un motore asincrono trifase, mentre i sensori, simulati con una contattiera, rilevano posizione, lunghezza, peso e colore degli oggetti. Sul pannello HMI l'operatore vede colori, pesi e contatori per colore.</span><span class="en">On the lab bench: an S7-1200 PLC programmed in ladder drives a three-phase induction motor through a Sinamics inverter, while sensors, simulated with a switch board, read each object's position, length, weight and colour. The HMI panel shows colours, weights and per-colour counters.</span></p>
+          <ul class="uni__nums mono"><li>S7-1200 · Ladder</li><li>Sinamics CU250S</li><li>HMI KTP700</li></ul>
         </div>
       </article>
     </div>
