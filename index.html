@@ -133,27 +133,6 @@
         <figure><img src="assets/img/go2-warehouse.webp" alt="Panoramica del magazzino simulato con ostacoli" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Il magazzino simulato</span><span class="en">The simulated warehouse</span></figcaption></figure>
       </div>
 
-      <div class="figs">
-        <figure class="fig fig--wide rv">
-          <div class="fig__img"><img src="assets/img/fig-overview.webp" alt="Schema del sistema: operatore umano o policy di navigazione inviano comandi alla policy di locomozione del Go2" width="1600" height="1024" loading="lazy"></div>
-          <figcaption>
-            <b><span class="it">Come funziona</span><span class="en">How it works</span></b>
-            <p class="it">Un solo controller di locomozione, addestrato con PPO, muove le dodici articolazioni. Sopra di lui può esserci una persona con il visore oppure la policy che ha imparato da quelle persone: il robot non sa chi lo sta guidando.</p>
-            <p class="en">A single locomotion controller, trained with PPO, drives the twelve joints. Above it sits either a person wearing the headset or the policy that learned from those people: the robot can't tell who is driving.</p>
-          </figcaption>
-        </figure>
-        <div class="figs__row">
-          <figure class="fig rv">
-            <div class="fig__img"><img src="assets/img/fig-trajectories.webp" alt="Traiettorie viste dall'alto di BC e CFM su un circuito a cinque checkpoint" width="1600" height="696" loading="lazy"></div>
-            <figcaption><span class="it">Stesso circuito, due policy: il behavioural cloning (blu) e il flow matching (arancione) completano entrambi i cinque checkpoint.</span><span class="en">Same circuit, two policies: behavioural cloning (blue) and flow matching (orange) both clear all five checkpoints.</span></figcaption>
-          </figure>
-          <figure class="fig rv">
-            <div class="fig__img"><img src="assets/img/fig-modes.webp" alt="Scelta del lato con partenza simmetrica: CFM sceglie sinistra o destra, BC resta al centro" width="1350" height="510" loading="lazy"></div>
-            <figcaption><span class="it">Davanti a due strade equivalenti il flow matching ne sceglie una. Il behavioural cloning fa la media e resta in mezzo, dritto verso l'ostacolo.</span><span class="en">Faced with two equally good routes, flow matching picks one. Behavioural cloning averages them and stays in the middle, straight into the obstacle.</span></figcaption>
-          </figure>
-        </div>
-      </div>
-
       <p class="notice mono rv"><span class="it">Un articolo che estende la tesi è in preparazione con il gruppo di ricerca del Politecnico di Bari.</span><span class="en">A paper extending the thesis is in preparation with the research group at Politecnico di Bari.</span></p>
     </div>
   </article>
