@@ -60,8 +60,8 @@
       <span class="ln"><span><em>Simone</em></span></span>
     </h1>
     <div class="hero__lede">
-      <p class="it">Ingegnere dell'automazione. Insegno ai robot a muoversi: con il reinforcement learning in simulazione, con le dimostrazioni di persone in realtà virtuale e con un PID a 100 Hz su un microcontrollore.</p>
-      <p class="en">Automation engineer. I teach robots to move: with reinforcement learning in simulation, with demonstrations from people in virtual reality, and with a 100 Hz PID on a microcontroller.</p>
+      <p class="it">Ingegnere dell'automazione. Costruisco robot e insegno loro a muoversi, dalla simulazione fino al pavimento di casa. La parte che preferisco è quando qualcosa non funziona e devo capire il motivo.</p>
+      <p class="en">Automation engineer. I build robots and teach them to move, from simulation all the way to the floor at home. My favourite part is when something doesn't work and I have to figure out why.</p>
     </div>
     <dl class="hero__meta mono">
       <div><dt><span class="it">Formazione</span><span class="en">Education</span></dt><dd><span class="it">LM Ing. Automazione, 110L</span><span class="en">MSc Automation Eng., 110 cum laude</span></dd></div>
@@ -99,14 +99,14 @@
         <p class="case__meta mono"><span>01</span><span class="it">Tesi magistrale · Politecnico di Bari · 2026</span><span class="en">MSc thesis · Politecnico di Bari · 2026</span></p>
         <h3 class="rv"><span class="it">Teleoperazione immersiva e imitation learning per un robot quadrupede</span><span class="en">Immersive teleoperation and imitation learning for a quadruped robot</span></h3>
         <div class="case__body case__body--wide rv">
-          <p class="it">Un Unitree Go2 in NVIDIA Isaac Sim / Isaac Lab che impara a camminare con il reinforcement learning, viene guidato da operatori con un visore Meta Quest 3 e poi naviga da solo imparando dalle loro dimostrazioni.</p>
-          <p class="en">A Unitree Go2 in NVIDIA Isaac Sim / Isaac Lab that learns to walk with reinforcement learning, is driven by operators wearing a Meta Quest 3, and then navigates on its own by learning from their demonstrations.</p>
+          <p class="it">Sette mesi di tesi intorno a una domanda: un robot può imparare a muoversi guardando come lo guidano le persone? Per rispondere ho costruito tutto quello che serviva: un Go2 simulato in Isaac Lab che cammina grazie al reinforcement learning, un visore Meta Quest 3 per guidarlo e sedici persone che si sono prestate a farlo.</p>
+          <p class="en">Seven months of thesis work around one question: can a robot learn to move by watching how people drive it? To answer it I built everything it took: a simulated Go2 in Isaac Lab that walks thanks to reinforcement learning, a Meta Quest 3 headset to drive it, and sixteen people who lent their time to do it.</p>
         </div>
       </header>
 
       <figure class="hero-shot hero-shot--video rv">
         <video data-autoplay muted loop playsinline preload="none" poster="assets/img/go2-mesh.webp" src="assets/video/go2-mesh.mp4" aria-label="Teleoperazione del Go2 con l'ambiente ricostruito come mesh"></video>
-        <figcaption class="mono"><span class="it">Teleoperazione con l'ambiente ricostruito come mesh dalla telecamera del robot · video accelerato 2×</span><span class="en">Teleoperation with the environment rebuilt as a mesh from the robot's camera · 2× speed</span><span class="rec" aria-hidden="true">● LIVE</span></figcaption>
+        <figcaption class="mono"><span class="it">Guidare il Go2 in VR: l'ambiente si ricostruisce come mesh a partire dalla telecamera del robot. Video accelerato 2×.</span><span class="en">Driving the Go2 in VR: the environment is rebuilt as a mesh from the robot's camera. Played at 2× speed.</span></figcaption>
       </figure>
 
       <div class="case__cols">
@@ -135,9 +135,24 @@
       </div>
 
       <div class="figs">
-        <figure class="plot rv"><img src="assets/img/fig-overview.webp" alt="Schema del sistema: operatore umano o policy di navigazione inviano comandi alla policy di locomozione del Go2" width="1600" height="1024" loading="lazy"><figcaption class="mono"><span class="it">Architettura: lo stesso controller di locomozione riceve i comandi dall'operatore in VR o dalla policy di navigazione.</span><span class="en">Architecture: the same locomotion controller takes commands from the VR operator or from the navigation policy.</span></figcaption></figure>
-        <figure class="plot rv"><img src="assets/img/fig-trajectories.webp" alt="Traiettorie viste dall'alto di BC e CFM su un circuito a cinque checkpoint" width="1600" height="696" loading="lazy"><figcaption class="mono"><span class="it">BC e CFM sullo stesso circuito a cinque checkpoint, entrambi completati.</span><span class="en">BC and CFM on the same five-checkpoint circuit, both completed.</span></figcaption></figure>
-        <figure class="plot rv"><img src="assets/img/fig-modes.webp" alt="Scelta del lato con partenza simmetrica: CFM sceglie sinistra o destra, BC resta al centro" width="1350" height="510" loading="lazy"><figcaption class="mono"><span class="it">Partenza simmetrica: il CFM sceglie un lato, il BC resta a metà tra le due rotte.</span><span class="en">Symmetric start: CFM picks a side, BC stays between the two routes.</span></figcaption></figure>
+        <figure class="fig fig--wide rv">
+          <div class="fig__img"><img src="assets/img/fig-overview.webp" alt="Schema del sistema: operatore umano o policy di navigazione inviano comandi alla policy di locomozione del Go2" width="1600" height="1024" loading="lazy"></div>
+          <figcaption>
+            <b><span class="it">Come funziona</span><span class="en">How it works</span></b>
+            <p class="it">Un solo controller di locomozione, addestrato con PPO, muove le dodici articolazioni. Sopra di lui può esserci una persona con il visore oppure la policy che ha imparato da quelle persone: il robot non sa chi lo sta guidando.</p>
+            <p class="en">A single locomotion controller, trained with PPO, drives the twelve joints. Above it sits either a person wearing the headset or the policy that learned from those people: the robot can't tell who is driving.</p>
+          </figcaption>
+        </figure>
+        <div class="figs__row">
+          <figure class="fig rv">
+            <div class="fig__img"><img src="assets/img/fig-trajectories.webp" alt="Traiettorie viste dall'alto di BC e CFM su un circuito a cinque checkpoint" width="1600" height="696" loading="lazy"></div>
+            <figcaption><span class="it">Stesso circuito, due policy: il behavioural cloning (blu) e il flow matching (arancione) completano entrambi i cinque checkpoint.</span><span class="en">Same circuit, two policies: behavioural cloning (blue) and flow matching (orange) both clear all five checkpoints.</span></figcaption>
+          </figure>
+          <figure class="fig rv">
+            <div class="fig__img"><img src="assets/img/fig-modes.webp" alt="Scelta del lato con partenza simmetrica: CFM sceglie sinistra o destra, BC resta al centro" width="1350" height="510" loading="lazy"></div>
+            <figcaption><span class="it">Davanti a due strade equivalenti il flow matching ne sceglie una. Il behavioural cloning fa la media e resta in mezzo, dritto verso l'ostacolo.</span><span class="en">Faced with two equally good routes, flow matching picks one. Behavioural cloning averages them and stays in the middle, straight into the obstacle.</span></figcaption>
+          </figure>
+        </div>
       </div>
 
       <p class="notice mono rv"><span class="it">Un articolo che estende la tesi è in preparazione con il gruppo di ricerca del Politecnico di Bari.</span><span class="en">A paper extending the thesis is in preparation with the research group at Politecnico di Bari.</span></p>
@@ -150,12 +165,17 @@
       <header class="case__head case__head--wide">
         <p class="case__meta mono"><span>02</span><span class="it">Robotica embedded · 2026</span><span class="en">Embedded robotics · 2026</span></p>
         <h3 class="rv"><span class="it">Un line follower costruito da zero, con micro-ROS</span><span class="en">A line follower built from scratch, with micro-ROS</span></h3>
+        <div class="case__body case__body--wide rv">
+          <p class="it">Il primo robot interamente mio. Ho disegnato il telaio in OpenSCAD e l'ho stampato in 3D, ho scritto il firmware riga per riga e ho tracciato i circuiti con il nastro isolante sul pavimento di casa. Poi l'ho fatto girare finché non è rimasto sulla linea.</p>
+          <p class="en">The first robot that's entirely mine. I designed the chassis in OpenSCAD and 3D-printed it, wrote the firmware line by line, and laid out the tracks with electrical tape on the floor at home. Then I kept it running until it stayed on the line.</p>
+        </div>
       </header>
 
       <div class="reel rv" id="reel">
         <figure class="reel__main">
+          <div class="reel__bg" id="reelBg" style="background-image:url(assets/img/bee-monza.webp)"></div>
           <video id="reelVideo" muted loop playsinline preload="metadata" poster="assets/img/bee-monza.webp" src="assets/video/bee-monza.mp4"></video>
-          <figcaption class="mono"><span id="reelLabel">Circuito “Monza”</span><span class="rec" aria-hidden="true">● REC</span></figcaption>
+          <figcaption class="mono"><span id="reelLabel">Circuito “Monza”</span></figcaption>
         </figure>
         <div class="reel__thumbs" role="tablist" aria-label="Circuiti">
           <button class="is-on" data-v="monza" data-l="Monza"><img src="assets/img/bee-monza.webp" alt="" loading="lazy"><span class="mono">Monza</span></button>
@@ -168,8 +188,8 @@
 
       <div class="case__cols">
         <div class="case__body rv">
-          <p class="it">Robot a trazione differenziale progettato e programmato da me: telaio parametrico in OpenSCAD stampato in 3D, STM32 NUCLEO per il controllo, Raspberry Pi come ponte e una stazione ROS 2 su PC.</p>
-          <p class="en">A differential-drive robot I designed and programmed: parametric OpenSCAD chassis, 3D printed; an STM32 NUCLEO for control; a Raspberry Pi as bridge; and a ROS 2 station on a PC.</p>
+          <p class="it">Tre livelli: un STM32 NUCLEO che legge i sensori e comanda i motori, un Raspberry Pi che fa da ponte e una stazione ROS 2 su PC da cui osservo e taro tutto.</p>
+          <p class="en">Three layers: an STM32 NUCLEO that reads the sensors and drives the motors, a Raspberry Pi acting as a bridge, and a ROS 2 station on a PC where I watch and tune everything.</p>
           <ul class="ticks">
             <li><span class="it">PID a 100 Hz su FreeRTOS con temporizzazione assoluta, anti-windup e retroazione del giroscopio (MPU6050) per smorzare le oscillazioni.</span><span class="en">100 Hz PID on FreeRTOS with absolute timing, anti-windup and gyroscope feedback (MPU6050) to damp oscillations.</span></li>
             <li><span class="it">micro-ROS sull'STM32: guadagni tarati a caldo da un topic ROS 2, senza riflashare il firmware.</span><span class="en">micro-ROS on the STM32: gains tuned live from a ROS 2 topic, no re-flashing.</span></li>
@@ -211,8 +231,8 @@
         <p class="case__meta mono"><span>03</span><span class="it">Computer vision · 2026</span><span class="en">Computer vision · 2026</span></p>
         <h3 class="rv"><span class="it">VitaCam: misure senza contatto da una telecamera</span><span class="en">VitaCam: contactless measurements from a camera</span></h3>
         <div class="case__body rv">
-          <p class="it">Web app che gira interamente sul dispositivo, su iPhone e su PC. Il video non lascia mai il telefono.</p>
-          <p class="en">A web app that runs entirely on-device, on iPhone and desktop. Video never leaves the phone.</p>
+          <p class="it">È nata da una domanda semplice: quanto si può misurare con la telecamera che abbiamo già in tasca? È una web app che gira tutta sul dispositivo, su iPhone e su PC, e il video non lascia mai il telefono.</p>
+          <p class="en">It started from a simple question: how much can you measure with the camera already in your pocket? It's a web app that runs entirely on-device, on iPhone and desktop, and video never leaves the phone.</p>
           <ul class="ticks">
             <li><span class="it"><b>rPPG</b>: frequenza cardiaca dalle variazioni di colore del volto (GREEN, CHROM, POS) con indice di qualità del segnale. Errore medio di 1,4 BPM sul dataset MCD-rPPG.</span><span class="en"><b>rPPG</b>: heart rate from facial colour changes (GREEN, CHROM, POS) with a signal-quality index. 1.4 BPM mean error on the MCD-rPPG dataset.</span></li>
             <li><span class="it"><b>TapScore</b>: valutazione oggettiva del finger tapping, validata con riprese a 240 fps.</span><span class="en"><b>TapScore</b>: objective finger-tapping assessment, validated against 240 fps footage.</span></li>
@@ -237,8 +257,8 @@
         <p class="case__meta mono"><span>04</span><span class="it">Game design · in sviluppo</span><span class="en">Game design · in progress</span></p>
         <h3 class="rv"><span class="it">Il Maggio di Accettura, un videogioco per iPhone</span><span class="en">Il Maggio di Accettura, an iPhone game</span></h3>
         <div class="case__body case__body--wide rv">
-          <p class="it">La festa arborea della Basilicata in nove fasi giocabili, dal taglio del cerro nel bosco di Montepiano alla scalata in piazza e ai fuochi. Prototipo HTML5 con illustrazioni e musica originali generate via codice; la versione definitiva è in sviluppo su Unity 6.</p>
-          <p class="en">Basilicata's tree festival in nine playable phases, from felling the oak in the Montepiano woods to the climb in the square and the fireworks. HTML5 prototype with original art and music generated in code; the full version is in development in Unity 6.</p>
+          <p class="it">Il Maggio di Accettura è una festa della mia terra: un cerro tagliato nel bosco, portato in paese con i buoi, unito a una cima di agrifoglio e poi scalato a mani nude. Volevo che anche chi non c'è mai stato potesse viverla, almeno un po'. Nove fasi giocabili, illustrazioni e musica originali generate via codice; la versione definitiva è in sviluppo su Unity 6.</p>
+          <p class="en">Il Maggio di Accettura is a festival from the land I come from: an oak felled in the woods, hauled into town by oxen, joined to a holly crown and then climbed bare-handed. I wanted people who have never been there to live it too, at least a little. Nine playable phases, original art and music generated in code; the full version is in development in Unity 6.</p>
         </div>
       </header>
     </div>
@@ -316,7 +336,7 @@
       <img src="assets/img/mario.webp" alt="Ritratto di Mario Simone" width="900" height="1200" loading="lazy">
     </figure>
     <div class="path__body">
-      <p class="path__intro rv"><span class="it">Vengo dall'automatica classica: modelli, controllo robusto, PLC. Con la tesi ci ho aggiunto l'apprendimento, e un quadrupede ha imparato a camminare e a orientarsi guardando sedici persone guidarlo. Fuori dall'università costruisco robot, stampo pezzi in 3D e scrivo le app che mi servono. Cerco un team in cui tutte queste cose servano insieme.</span><span class="en">I come from classical automation: models, robust control, PLCs. My thesis added learning to that, and a quadruped learned to walk and find its way by watching sixteen people drive it. Outside university I build robots, 3D-print parts and write the apps I need. I'm looking for a team where all of that is useful at once.</span></p>
+      <p class="path__intro rv"><span class="it">Sono cresciuto in Basilicata, dove le cose si fanno con pazienza e con le mani. All'università ho imparato i modelli, il controllo e i PLC; con la tesi ci ho aggiunto l'apprendimento, e ho visto un robot imparare dalle persone che lo guidavano. Fuori dalle aule costruisco robot, stampo pezzi in 3D e scrivo le app che mi servono. Cerco un posto dove continuare a farlo, insieme a persone da cui imparare.</span><span class="en">I grew up in Basilicata, where things get done with patience and with your hands. At university I learned models, control and PLCs; my thesis added learning, and I watched a robot learn from the people driving it. Outside the classroom I build robots, 3D-print parts and write the apps I need. I'm looking for a place to keep doing that, alongside people I can learn from.</span></p>
 
       <ol class="tl">
         <li class="rv"><time class="mono">2026</time><div><h4><span class="it">Laurea Magistrale in Ingegneria dell'Automazione</span><span class="en">MSc in Automation Engineering</span></h4><p>Politecnico di Bari · <b>110 e lode</b></p><p class="sub"><span class="it">Tesi in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span><span class="en">Thesis in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span></p></div></li>
@@ -344,7 +364,7 @@
   <div class="wrap">
     <span class="mono idx">(03)</span>
     <h2 class="contact__title rv"><span class="it">Parliamone.</span><span class="en">Let's talk.</span></h2>
-    <p class="contact__lede rv"><span class="it">Se hai un robot da far muovere o un impianto da far funzionare meglio, scrivimi su LinkedIn.</span><span class="en">If you have a robot that needs to move, or a plant that should run better, message me on LinkedIn.</span></p>
+    <p class="contact__lede rv"><span class="it">Hai un robot da far camminare, un impianto da far funzionare meglio o un'idea da provare? Scrivimi su LinkedIn: ne parlo sempre volentieri.</span><span class="en">Got a robot that needs to walk, a plant that should run better, or an idea worth trying? Message me on LinkedIn: I'm always glad to talk about it.</span></p>
     <div class="contact__links rv">
       <a class="big-link" href="https://www.linkedin.com/in/mario-simone-a57969440" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a>
       <a class="big-link" href="https://github.com/mariosimone2k" target="_blank" rel="noopener">GitHub <i aria-hidden="true">↗</i></a>

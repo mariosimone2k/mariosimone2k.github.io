@@ -34,8 +34,8 @@
     const hero = document.getElementById('heroCloud');
     const small = window.innerWidth < 760;
     const heroCloud = new PointCloudRobot(hero, small
-      ? { offsetX: 0.04, offsetY: 0.14, scale: 1.25, dist: 3.0, density: 0.7 }
-      : { offsetX: 0.22, offsetY: -0.08, scale: 1.45, dist: 2.9 });
+      ? { offsetX: 0.02, offsetY: 0.16, scale: 1.5, dist: 2.5, density: 0.7 }
+      : { offsetX: 0.22, offsetY: 0.06, scale: 1.75, dist: 3.1, pitch: 0.26 });
     heroCloud.start();
   }
 
@@ -52,6 +52,7 @@
       if (b === current) return;
       current.classList.remove('is-on'); b.classList.add('is-on'); current = b;
       video.poster = 'assets/img/bee-' + b.dataset.v + '.webp';
+      document.getElementById('reelBg').style.backgroundImage = 'url(assets/img/bee-' + b.dataset.v + '.webp)';
       video.src = 'assets/video/bee-' + b.dataset.v + '.mp4';
       video.play().catch(function () {});
       updateReelLabel();

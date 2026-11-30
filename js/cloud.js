@@ -1,55 +1,41 @@
-/* Procedural point-cloud quadruped. Plain canvas 2D, no dependencies. */
+/* Procedural point cloud of a Go2-style quadruped on a LiDAR ring floor. Canvas 2D, no dependencies. */
 (function () {
   'use strict';
 
-  function rnd(seed) { // deterministic PRNG so the cloud looks the same on every load
-    let s = seed >>> 0;
-    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-  }
+  function rnd(seed) { let s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-  // sample points on the surface of an axis-aligned box (centre c, size d)
-  function boxSurface(r, n, c, d) {
-    const pts = [];
-    const faces = [
-      [d[1] * d[2], 0], [d[1] * d[2], 0], [d[0] * d[2], 1], [d[0] * d[2], 1], [d[0] * d[1], 2], [d[0] * d[1], 2]
-    ];
-    const total = faces.reduce((a, f) => a + f[0], 0);
-    for (let i = 0; i < n; i++) {
-      let k = r() * total, f = 0;
-      while (k > faces[f][0]) { k -= faces[f][0]; f++; }
-      const ax = faces[f][1], sign = f % 2 ? 1 : -1;
-      const p = [(r() - .5) * d[0], (r() - .5) * d[1], (r() - .5) * d[2]];
-      p[ax] = sign * d[ax] / 2;
-      pts.push([p[0] + c[0], p[1] + c[1], p[2] + c[2]]);
+  // structured sampling of a box surface on a regular grid (looks like a scan, not like noise)
+  function boxGrid(r, c, d, step, faces, tag) {
+    const pts = [], j = step * .12;
+    const want = faces || 'xXyYzZ';
+    function face(ax, sign) {
+      const u = (ax + 1) % 3, v = (ax + 2) % 3;
+      const nu = Math.max(2, Math.round(d[u] / step)), nv = Math.max(2, Math.round(d[v] / step));
+      for (let i = 0; i <= nu; i++) for (let k = 0; k <= nv; k++) {
+        const p = [0, 0, 0];
+        p[ax] = c[ax] + sign * d[ax] / 2;
+        p[u] = c[u] - d[u] / 2 + d[u] * i / nu + (r() - .5) * j;
+        p[v] = c[v] - d[v] / 2 + d[v] * k / nv + (r() - .5) * j;
+        pts.push([p[0], p[1], p[2], tag || 0]);
+      }
     }
+    if (want.indexOf('x') >= 0) face(0, -1); if (want.indexOf('X') >= 0) face(0, 1);
+    if (want.indexOf('y') >= 0) face(1, -1); if (want.indexOf('Y') >= 0) face(1, 1);
+    if (want.indexOf('z') >= 0) face(2, -1); if (want.indexOf('Z') >= 0) face(2, 1);
     return pts;
   }
 
   function Cloud(canvas, opts) {
-    this.c = canvas;
-    this.ctx = canvas.getContext('2d');
-    this.o = Object.assign({ yaw: -0.65, pitch: 0.32, dist: 3.1, scale: 1, offsetX: 0.18, offsetY: 0.06, interactive: true, density: 1, crates: true }, opts || {});
-    this.mx = 0; this.my = 0; this.tmx = 0; this.tmy = 0;
-    this.t = 0; this.running = false; this.visible = true;
+    this.c = canvas; this.ctx = canvas.getContext('2d');
+    this.o = Object.assign({ yaw: -0.75, pitch: 0.30, dist: 2.6, scale: 1, offsetX: 0.18, offsetY: 0.06, interactive: true, density: 1 }, opts || {});
+    this.mx = 0; this.my = 0; this.tmx = 0; this.tmy = 0; this.t = 0; this.running = false; this.visible = true;
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.build();
-    this.resize();
+    this.build(); this.resize(); this.readColors();
     const self = this;
     window.addEventListener('resize', function () { self.resize(); });
-    if (this.o.interactive) {
-      window.addEventListener('pointermove', function (e) {
-        self.tmx = (e.clientX / window.innerWidth - .5);
-        self.tmy = (e.clientY / window.innerHeight - .5);
-      }, { passive: true });
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) {
-        self.visible = en[0].isIntersecting;
-        if (self.visible) self.start();
-      }, { rootMargin: '80px' }).observe(canvas);
-    }
-    this.readColors();
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { self.readColors(); if (self.reduced) self.frame(0); });
+    if (this.o.interactive) window.addEventListener('pointermove', function (e) { self.tmx = e.clientX / window.innerWidth - .5; self.tmy = e.clientY / window.innerHeight - .5; }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { self.visible = en[0].isIntersecting; if (self.visible) self.start(); }, { rootMargin: '80px' }).observe(canvas);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { self.readColors(); if (self.reduced) self.frame(); });
   }
 
   Cloud.prototype.readColors = function () {
@@ -60,34 +46,48 @@
   };
 
   Cloud.prototype.build = function () {
-    const r = rnd(7), D = this.o.density;
-    const n = function (k) { return Math.round(k * D); };
-    // robot frame: x forward, y up, z left. Units ~ metres (Go2 ~0.7 m long)
-    this.body = boxSurface(r, n(1100), [0, .40, 0], [.62, .15, .27])
-      .concat(boxSurface(r, n(160), [.03, .49, 0], [.30, .03, .18]));            // back plate
-    this.head = boxSurface(r, n(260), [.37, .42, 0], [.12, .11, .2]);          // sensor head
-    this.lidar = [];
-    for (let i = 0; i < n(90); i++) { const a = r() * Math.PI * 2, h = r() * .05; this.lidar.push([.30 + Math.cos(a) * .045, .515 + h, Math.sin(a) * .045]); }
-    // legs: hip positions
-    this.hips = [[.22, .36, .15], [.22, .36, -.15], [-.22, .36, .15], [-.22, .36, -.15]];
-    this.phase = [0, Math.PI, Math.PI, 0]; // trot: FL+RR, FR+RL
+    const r = rnd(11), D = this.o.density, s = 1 / Math.sqrt(D);
+    // robot frame: x forward, y up, z left; metres, roughly Go2 proportions
+    const HIP_Y = .33;
+    this.hipY = HIP_Y;
+    let rigid = [];
+    rigid = rigid.concat(boxGrid(r, [-.02, .365, 0], [.50, .105, .22], .017 * s, 'xyYzZ'));        // trunk
+    rigid = rigid.concat(boxGrid(r, [.04, .425, 0], [.26, .018, .15], .017 * s, 'Y'));             // top plate
+    rigid = rigid.concat(boxGrid(r, [.275, .36, 0], [.07, .085, .19], .014 * s, 'yYzZ'));          // head block
+    rigid = rigid.concat(boxGrid(r, [.31, .36, 0], [.01, .07, .15], .012 * s, 'X', 1));            // sensor face (accent)
+    for (let i = 0; i < 70 / s; i++) {                                                               // chin LiDAR dome
+      const a = r() * Math.PI * 2, b = r() * Math.PI / 2;
+      rigid.push([.305 + Math.cos(b) * .03, .305 - Math.sin(b) * .03 * .6, Math.sin(a) * .035 * Math.cos(b) + (r() - .5) * .01, 1]);
+    }
+    this.hips = [[.19, HIP_Y, .155], [.19, HIP_Y, -.155], [-.21, HIP_Y, .155], [-.21, HIP_Y, -.155]];
+    for (let l = 0; l < 4; l++) {                                                                    // round hip motors
+      const h = this.hips[l], side = Math.sign(h[2]);
+      for (let k = 0; k < 120 / s; k++) {
+        const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * .048;
+        rigid.push([h[0] + Math.cos(a) * rr, h[1] + .03 + Math.sin(a) * rr, h[2] + side * .012, 0]);
+      }
+    }
+    this.rigid = rigid;
+    this.phase = [0, Math.PI, Math.PI, 0];
+    // per-leg parametric samples: [segment, t, u, v]
     this.legPts = [];
     for (let l = 0; l < 4; l++) {
-      const arr = [];
-      for (let i = 0; i < n(150); i++) arr.push([r() < .5 ? 0 : 1, r(), r() * Math.PI * 2, (r() < .5 ? .028 : .022) * (.75 + r() * .25)]);
-      for (let i = 0; i < n(30); i++) arr.push([2, r(), r() * Math.PI * 2, .022]); // foot sphere
-      this.legPts.push(arr);
+      const a = [];
+      for (let i = 0; i < 260 / s; i++) a.push([0, r(), r() * 2 - 1, r() < .5 ? -1 : 1]);       // thigh: flat plate
+      for (let i = 0; i < 120 / s; i++) a.push([1, r(), r() * Math.PI * 2, 0]);                   // calf: thin rod
+      for (let i = 0; i < 40 / s; i++) a.push([2, r(), r() * Math.PI * 2, r() * Math.PI]);         // foot: sphere
+      this.legPts.push(a);
     }
-    // floor grid
-    this.floor = [];
-    const step = .12 / Math.sqrt(D);
-    for (let x = -3; x <= 3; x += step) for (let z = -2.2; z <= 2.2; z += step) this.floor.push([x + (r() - .5) * .02, 0, z + (r() - .5) * .02]);
-    // crates (warehouse obstacles), positioned in world x and wrapped
+    // LiDAR rings on the floor
+    this.rings = [];
+    for (let rad = .42; rad < 2.7; rad += .15) {
+      const n = Math.round(Math.PI * 2 * rad / (.045 * s));
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + (r() - .5) * .01; this.rings.push([Math.cos(a) * rad, Math.sin(a) * rad, rad]); }
+    }
+    // crates passing by
     this.crates = [];
-    if (this.o.crates) {
-      const defs = [[1.2, .9, [.35, .35, .35]], [2.6, -1.0, [.5, .28, .4]], [4.2, .75, [.3, .6, .3]], [5.4, -.8, [.4, .4, .4]]];
-      for (const d of defs) this.crates.push({ x: d[0], z: d[1], pts: boxSurface(r, n(240), [0, d[2][1] / 2, 0], d[2]) });
-    }
+    const defs = [[1.0, 1.35, [.34, .34, .34]], [2.4, -1.45, [.46, .26, .40]], [3.9, 1.25, [.28, .55, .28]]];
+    for (const d of defs) this.crates.push({ x: d[0], z: d[1], pts: boxGrid(r, [0, d[2][1] / 2, 0], d[2], .035 * s, 'xXYzZ') });
   };
 
   Cloud.prototype.resize = function () {
@@ -96,19 +96,18 @@
     this.c.width = Math.max(1, w * dpr); this.c.height = Math.max(1, h * dpr);
     this.w = this.c.width; this.h = this.c.height; this.dpr = dpr;
     this.f = Math.min(this.w, this.h * 1.6) * .62 * this.o.scale;
-    if (this.reduced) this.frame(0);
+    if (this.reduced) this.frame();
   };
 
   Cloud.prototype.start = function () {
-    if (this.running || this.reduced) { if (this.reduced) this.frame(0); return; }
+    if (this.reduced) { this.frame(); return; }
+    if (this.running) return;
     this.running = true;
     const self = this; let last = performance.now();
     function loop(now) {
       if (!self.visible || document.hidden) { self.running = false; return; }
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
-      self.t += dt;
-      self.frame(dt);
-      requestAnimationFrame(loop);
+      self.t += Math.min(.05, (now - last) / 1000); last = now;
+      self.frame(); requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
   };
@@ -117,85 +116,67 @@
     const ctx = this.ctx, w = this.w, h = this.h, t = this.t, o = this.o;
     ctx.clearRect(0, 0, w, h);
     this.mx += (this.tmx - this.mx) * .05; this.my += (this.tmy - this.my) * .05;
-    const yaw = o.yaw + Math.sin(t * .12) * .35 + this.mx * .9;
-    const pitch = o.pitch + this.my * .25;
+    const yaw = o.yaw + Math.sin(t * .1) * .3 + this.mx * .8, pitch = o.pitch + this.my * .2;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const cxp = w * (.5 + o.offsetX), cyp = h * (.5 + o.offsetY), f = this.f, dist = o.dist;
-    const speed = .55, travel = t * speed;
-    const bob = Math.sin(t * 2 * 5.2) * .008;
-    const sweep = (t * 1.4) % (Math.PI * 2);
     const ink = this.ink, accent = this.accent, muted = this.muted;
-    const sz = Math.max(1, 1.35 * this.dpr);
+    const sz = Math.max(1, 1.25 * this.dpr), sz2 = sz * 1.35;
+    const W0 = 6.0, travel = t * .5;
+    const bob = Math.sin(t * W0 * 2) * .006;
+    const sweep = (t * 1.2) % (Math.PI * 2);
 
     function proj(x, y, z) {
-      // world -> camera (orbit around robot, target y=.3)
-      y -= .3;
+      y -= .24;
       const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
-      const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
-      const zc = z2 + dist;
-      if (zc < .2) return null;
-      const k = f / zc;
-      return [cxp + x1 * k, cyp - y2 * k, zc];
+      const y2 = y * cp - z1 * sp, zc = y * sp + z1 * cp + dist;
+      if (zc < .6) return null;
+      const k = f / zc; return [cxp + x1 * k, cyp - y2 * k, zc];
     }
-    function dot(p, a, col) {
-      if (!p) return;
-      ctx.globalAlpha = a;
-      ctx.fillStyle = col;
-      ctx.fillRect(p[0], p[1], sz, sz);
-    }
-    function fade(zc) { return Math.max(0, Math.min(1, 1.35 - (zc - dist) * .38)); }
-    function lit(x, z) { // highlight points inside the rotating scan wedge
-      let a = Math.atan2(z, x) - sweep; a = Math.atan2(Math.sin(a), Math.cos(a));
-      return a > -.28 && a < 0 ? 1 + a / .28 : 0;
-    }
+    function fade(zc) { return Math.max(.15, Math.min(1, 1.25 - (zc - dist) * .45)); }
+    function put(p, a, col, s) { if (!p) return; ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(p[0], p[1], s || sz, s || sz); }
 
-    // floor: scroll backwards to suggest forward motion
-    const fx = travel % .12;
-    for (let i = 0; i < this.floor.length; i++) {
-      const q = this.floor[i]; const x = q[0] - fx, z = q[2];
-      const rr = x * x + z * z; if (rr > 7.5) continue;
-      const p = proj(x, 0, z); if (!p) continue;
-      const L = lit(x, z);
-      const a = fade(p[2]) * (1 - rr / 7.5) * .55;
-      dot(p, L > 0 ? Math.min(1, a + L * .6) : a, L > .15 ? accent : muted);
+    // floor rings, the sweep lights up a wedge
+    const rings = this.rings;
+    for (let i = 0; i < rings.length; i++) {
+      const q = rings[i], p = proj(q[0], 0, q[1]); if (!p) continue;
+      let a = Math.atan2(q[1], q[0]) - sweep; a = Math.atan2(Math.sin(a), Math.cos(a));
+      const lit = a > -.35 && a < 0 ? 1 + a / .35 : 0;
+      const base = (1 - q[2] / 2.8) * .75;
+      put(p, Math.min(1, base + lit * .55), lit > .2 ? accent : muted);
     }
     // crates
     for (let c = 0; c < this.crates.length; c++) {
-      const cr = this.crates[c];
-      let x = ((cr.x - travel) % 6 + 6) % 6 - 3;
-      for (let i = 0; i < cr.pts.length; i++) {
-        const q = cr.pts[i]; const px = q[0] + x, pz = q[2] + cr.z;
-        const p = proj(px, q[1], pz); if (!p) continue;
-        const L = lit(px, pz);
-        dot(p, fade(p[2]) * (.38 + L * .6) * Math.min(1, (3 - Math.abs(x)) * 1.2), L > .15 ? accent : ink);
-      }
+      const cr = this.crates[c], x = ((cr.x - travel) % 5.4 + 5.4) % 5.4 - 2.7, edge = Math.min(1, (2.7 - Math.abs(x)) * 1.5);
+      for (let i = 0; i < cr.pts.length; i++) { const q = cr.pts[i], p = proj(q[0] + x, q[1], q[2] + cr.z); if (!p) continue; const near = Math.max(0, Math.min(1, (p[2] - dist + 1.1) / .7)); if (near > 0) put(p, fade(p[2]) * .35 * edge * near, ink); }
     }
-    // body + head
-    const body = this.body, head = this.head, lid = this.lidar;
-    for (let i = 0; i < body.length; i++) { const q = body[i]; const p = proj(q[0], q[1] + bob, q[2]); if (p) dot(p, fade(p[2]) * .9, ink); }
-    for (let i = 0; i < head.length; i++) { const q = head[i]; const p = proj(q[0], q[1] + bob, q[2]); if (p) dot(p, fade(p[2]) * .95, q[0] > .42 ? accent : ink); }
-    for (let i = 0; i < lid.length; i++) { const q = lid[i]; const p = proj(q[0], q[1] + bob, q[2]); if (p) dot(p, .95, accent); }
+    // rigid body
+    const rg = this.rigid;
+    for (let i = 0; i < rg.length; i++) { const q = rg[i], p = proj(q[0], q[1] + bob, q[2]); if (p) put(p, fade(p[2]) * (q[3] ? 1 : .7), q[3] ? accent : ink, q[3] ? sz2 : sz); }
 
-    // legs: 2-link kinematics, trot gait
-    const L1 = .21, L2 = .21, w0 = 5.2;
+    // legs: two-link kinematics, trot gait, knees pointing backwards like a Go2
+    const L1 = .2, L2 = .2;
     for (let l = 0; l < 4; l++) {
-      const hp = this.hips[l], ph = t * w0 + this.phase[l];
-      const s = Math.sin(ph), c = Math.cos(ph);
-      const lift = c > 0 ? c * .55 : 0;
-      const a = .62 + .26 * s - lift * .25;      // thigh angle from vertical (towards back)
-      const b = .62 - .26 * s + lift * .9;       // calf angle (towards front)
-      const hx = hp[0], hy = hp[1] + bob, hz = hp[2];
+      const hp = this.hips[l], side = Math.sign(hp[2]);
+      const ph = t * W0 + this.phase[l], s = Math.sin(ph), c = Math.cos(ph), lift = c > 0 ? c : 0;
+      const a = .72 + .2 * s - lift * .12;     // thigh, from vertical, swinging backwards
+      const b = .78 - .2 * s + lift * .75;     // calf, forwards
+      const hx = hp[0], hy = hp[1] + bob + .03, hz = hp[2] + side * .03;
       const kx = hx - Math.sin(a) * L1, ky = hy - Math.cos(a) * L1;
-      const fx2 = kx + Math.sin(b) * L2, fy = ky - Math.cos(b) * L2;
+      const fx = kx + Math.sin(b) * L2, fy = ky - Math.cos(b) * L2;
+      const tx = -Math.sin(a), ty = -Math.cos(a), nx = -ty, ny = tx;       // thigh direction and in-plane normal
       const pts = this.legPts[l];
       for (let i = 0; i < pts.length; i++) {
-        const q = pts[i]; let x, y;
-        if (q[0] === 0) { x = hx + (kx - hx) * q[1]; y = hy + (ky - hy) * q[1]; }
-        else if (q[0] === 1) { x = kx + (fx2 - kx) * q[1]; y = ky + (fy - ky) * q[1]; }
-        else { x = fx2; y = fy + .01; }
-        const rad = q[0] === 2 ? .025 * q[1] : q[3];
-        const p = proj(x + Math.cos(q[2]) * rad * .6, y + Math.sin(q[2]) * rad * .6, hz + Math.sin(q[2]) * rad);
-        if (p) dot(p, fade(p[2]) * .9, ink);
+        const q = pts[i]; let x, y, z;
+        if (q[0] === 0) {
+          const hw = .032 - .012 * q[1];
+          x = hx + tx * L1 * q[1] + nx * hw * q[2]; y = hy + ty * L1 * q[1] + ny * hw * q[2]; z = hz + side * .014 * q[3];
+        } else if (q[0] === 1) {
+          const rr = .011 + (1 - q[1]) * .006;
+          x = kx + (fx - kx) * q[1] + Math.cos(q[2]) * rr; y = ky + (fy - ky) * q[1] + Math.sin(q[2]) * rr * .3; z = hz + Math.sin(q[2]) * rr;
+        } else {
+          const rr = .016; x = fx + Math.cos(q[2]) * Math.sin(q[3]) * rr; y = fy + .014 + Math.cos(q[3]) * rr; z = hz + Math.sin(q[2]) * Math.sin(q[3]) * rr;
+        }
+        const p = proj(x, y, z); if (p) put(p, fade(p[2]) * .9, ink);
       }
     }
     ctx.globalAlpha = 1;
