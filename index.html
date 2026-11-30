@@ -60,8 +60,8 @@
       <span class="ln"><span><em>Simone</em></span></span>
     </h1>
     <div class="hero__lede">
-      <p class="it">Ingegnere dell'automazione. Costruisco robot e insegno loro a muoversi, dalla simulazione fino al pavimento di casa. La parte che preferisco è quando qualcosa non funziona e devo capire il motivo.</p>
-      <p class="en">Automation engineer. I build robots and teach them to move, from simulation all the way to the floor at home. My favourite part is when something doesn't work and I have to figure out why.</p>
+      <p class="it">Ingegnere dell'automazione. Costruisco robot e insegno loro a muoversi, dalla simulazione fino al mondo reale. La parte che preferisco è quando qualcosa non funziona e devo capire il motivo.</p>
+      <p class="en">Automation engineer. I build robots and teach them to move, from simulation all the way to the real world. My favourite part is when something doesn't work and I have to figure out why.</p>
     </div>
     <dl class="hero__meta mono">
       <div><dt><span class="it">Formazione</span><span class="en">Education</span></dt><dd><span class="it">LM Ing. Automazione, 110L</span><span class="en">MSc Automation Eng., 110 cum laude</span></dd></div>
@@ -162,11 +162,11 @@
   <article class="case" id="linefollower">
     <div class="wrap">
       <header class="case__head case__head--wide">
-        <p class="case__meta mono"><span>02</span><span class="it">Robotica embedded · 2026</span><span class="en">Embedded robotics · 2026</span></p>
+        <p class="case__meta mono"><span>02</span><span class="it">Robotica embedded · progetto in tre · 2026</span><span class="en">Embedded robotics · team of three · 2026</span></p>
         <h3 class="rv"><span class="it">Un line follower costruito da zero, con micro-ROS</span><span class="en">A line follower built from scratch, with micro-ROS</span></h3>
         <div class="case__body case__body--wide rv">
-          <p class="it">Il primo robot interamente mio. Ho disegnato il telaio in OpenSCAD e l'ho stampato in 3D, ho scritto il firmware riga per riga e ho tracciato i circuiti con il nastro isolante sul pavimento di casa. Poi l'ho fatto girare finché non è rimasto sulla linea.</p>
-          <p class="en">The first robot that's entirely mine. I designed the chassis in OpenSCAD and 3D-printed it, wrote the firmware line by line, and laid out the tracks with electrical tape on the floor at home. Then I kept it running until it stayed on the line.</p>
+          <p class="it">Un robot costruito in tre, dal telaio al firmware. Abbiamo disegnato il telaio in OpenSCAD e l'abbiamo stampato in 3D, saldato i cablaggi a mano, scritto il firmware e tracciato i circuiti con il nastro isolante sul pavimento. Poi l'abbiamo fatto girare finché non è rimasto sulla linea.</p>
+          <p class="en">A robot built by three of us, from chassis to firmware. We designed the chassis in OpenSCAD and 3D-printed it, hand-soldered the wiring, wrote the firmware and laid out the tracks with electrical tape on the floor. Then we kept it running until it stayed on the line.</p>
         </div>
       </header>
 
@@ -187,11 +187,11 @@
 
       <div class="case__cols">
         <div class="case__body rv">
-          <p class="it">Tre livelli: un STM32 NUCLEO che legge i sensori e comanda i motori, un Raspberry Pi che fa da ponte e una stazione ROS 2 su PC da cui osservo e taro tutto.</p>
-          <p class="en">Three layers: an STM32 NUCLEO that reads the sensors and drives the motors, a Raspberry Pi acting as a bridge, and a ROS 2 station on a PC where I watch and tune everything.</p>
+          <p class="it">Tre livelli: una NUCLEO-STM32F446RE che legge i sensori e comanda i motori, un Raspberry Pi 3B+ che fa da ponte e una stazione ROS 2 su PC da cui si osserva e si tara tutto.</p>
+          <p class="en">Three layers: a NUCLEO-STM32F446RE that reads the sensors and drives the motors, a Raspberry Pi 3B+ acting as a bridge, and a ROS 2 station on a PC to watch and tune everything.</p>
           <ul class="ticks">
-            <li><span class="it">PID a 100 Hz su FreeRTOS con temporizzazione assoluta, anti-windup e retroazione del giroscopio (MPU6050) per smorzare le oscillazioni.</span><span class="en">100 Hz PID on FreeRTOS with absolute timing, anti-windup and gyroscope feedback (MPU6050) to damp oscillations.</span></li>
-            <li><span class="it">micro-ROS sull'STM32: guadagni tarati a caldo da un topic ROS 2, senza riflashare il firmware.</span><span class="en">micro-ROS on the STM32: gains tuned live from a ROS 2 topic, no re-flashing.</span></li>
+            <li><span class="it">PID a 100 Hz su FreeRTOS, separato dal task di comunicazione e protetto da un mutex, con anti-windup e retroazione del giroscopio (MPU6050) per smorzare le oscillazioni.</span><span class="en">100 Hz PID on FreeRTOS, kept apart from the communication task behind a mutex, with anti-windup and gyroscope feedback (MPU6050) to damp oscillations.</span></li>
+            <li><span class="it">micro-ROS sull'STM32 con seriale in DMA: guadagni tarati a caldo da un topic ROS 2, senza riflashare il firmware.</span><span class="en">micro-ROS on the STM32 over DMA serial: gains tuned live from a ROS 2 topic, no re-flashing.</span></li>
             <li><span class="it">Tutto containerizzato con Docker; ogni prova genera un report automatico dell'anello di controllo.</span><span class="en">Fully containerised with Docker; every run produces an automatic control-loop report.</span></li>
           </ul>
           <ul class="tags mono"><li>STM32 · C</li><li>FreeRTOS</li><li>micro-ROS</li><li>ROS 2</li><li>Raspberry Pi</li><li>OpenSCAD</li><li>Python</li></ul>
@@ -311,16 +311,84 @@
 
   <!-- ---- Academic ---- -->
   <div class="wrap academic">
-    <p class="mono more__label"><span class="it">Progetti universitari</span><span class="en">University projects</span></p>
-    <ol class="acad">
-      <li class="rv"><span class="mono">A</span><span class="it">Controllo robusto di un manipolatore planare a tre bracci: progettazione e analisi comparativa di più strategie.</span><span class="en">Robust control of a three-link planar manipulator: design and comparison of several strategies.</span></li>
-      <li class="rv"><span class="mono">B</span><span class="it">Identificazione del modello del paper “Sensorless Proprioception in Multi-DoF Dielectric Elastomer Soft Robots via System-Level Self-Sensing”.</span><span class="en">Model identification for the paper “Sensorless Proprioception in Multi-DoF Dielectric Elastomer Soft Robots via System-Level Self-Sensing”.</span></li>
-      <li class="rv"><span class="mono">C</span><span class="it">Acquisizione e valutazione di misure di capacità ad alta precisione con la scheda FDC2214.</span><span class="en">High-precision capacitance acquisition and evaluation with the FDC2214 board.</span></li>
-      <li class="rv"><span class="mono">D</span><span class="it">Ottimizzazione multi-obiettivo per ridurre gli scarti nel taglio di barre d'acciaio (programmazione lineare).</span><span class="en">Multi-objective optimisation to reduce waste when cutting steel rods (linear programming).</span></li>
-      <li class="rv"><span class="mono">E</span><span class="it">Machine learning per prevedere la stabilità delle smart grid; riconoscimento del colore con CNN e SVM.</span><span class="en">Machine learning to predict smart-grid stability; colour recognition with CNNs and SVMs.</span></li>
-      <li class="rv"><span class="mono">F</span><span class="it">Modello MATLAB/Simulink di un edificio a energia quasi zero (nZEB).</span><span class="en">MATLAB/Simulink model of a nearly zero-energy building (nZEB).</span></li>
-      <li class="rv"><span class="mono">G</span><span class="it">Tesi triennale: motore asincrono trifase controllato con inverter Siemens e PLC per un nastro trasportatore.</span><span class="en">BSc thesis: three-phase induction motor driven by a Siemens inverter and PLC for a conveyor belt.</span></li>
-    </ol>
+    <div class="academic__head">
+      <p class="mono more__label"><span class="it">Progetti universitari</span><span class="en">University projects</span></p>
+      <p class="academic__note"><span class="it">Corsi della magistrale e tesi triennale. Su ognuno trovi se l'ho fatto da solo o in gruppo.</span><span class="en">MSc courses and my BSc thesis. Each one says whether I did it alone or in a team.</span></p>
+    </div>
+    <div class="unis">
+      <article class="uni rv">
+        <figure class="uni__img uni__img--contain"><img src="assets/img/uni-a-chattering.webp" alt="Accelerazioni di giunto: DSMC in rosso con forte chattering, BSMC in blu" loading="lazy"></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Robotica · 2025/26</span><span class="en">Robotics · 2025/26</span></span><span class="uni__who"><span class="it">Individuale</span><span class="en">Solo</span></span></p>
+          <h4><span class="it">Controllo robusto per un manipolatore a tre giunti</span><span class="en">Robust control for a three-joint manipulator</span></h4>
+          <p><span class="it">Due controllori sliding mode a confronto in MATLAB/Simulink, con un modello volutamente imperfetto. La versione discontinua è la più precisa; quella con boundary layer rinuncia a un soffio di precisione e in cambio elimina quasi del tutto il chattering, che su motori veri fa la differenza.</span><span class="en">Two sliding-mode controllers compared in MATLAB/Simulink on a deliberately imperfect model. The discontinuous one is the most precise; the boundary-layer one gives up a hair of precision and in return almost removes chattering, which is what matters on real motors.</span></p>
+          <ul class="uni__nums mono"><li><b>−99,6%</b> chattering</li><li><b>&lt; 0,0025 rad</b> RMSE</li><li>Simulink</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--contain"><img src="assets/img/uni-e-confusion.webp" alt="Matrici di confusione dei nove modelli" loading="lazy"></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Foundations of ML · 2023/24</span><span class="en">Foundations of ML · 2023/24</span></span><span class="uni__who"><span class="it">Individuale</span><span class="en">Solo</span></span></p>
+          <h4><span class="it">Prevedere la stabilità di una smart grid</span><span class="en">Predicting smart-grid stability</span></h4>
+          <p><span class="it">Nove modelli a confronto su 60 000 simulazioni di una rete a quattro nodi, dalla regressione logistica alle reti neurali, con un'analisi PCA per capire quanta informazione si può togliere senza perdere qualità.</span><span class="en">Nine models compared on 60,000 simulations of a four-node grid, from logistic regression to neural networks, plus a PCA study of how much information can be dropped without losing quality.</span></p>
+          <ul class="uni__nums mono"><li><b>98,4%</b> SVC RBF</li><li><b>F1 0,978</b></li><li>SVD · PCA</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--cover"><img src="assets/img/uni-c-board.webp" alt="La scheda FDC2214 collegata a un Arduino Uno" loading="lazy"></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Distributed Measurement · 2023/24</span><span class="en">Distributed Measurement · 2023/24</span></span><span class="uni__who"><span class="it">Gruppo di 3</span><span class="en">Team of 3</span></span></p>
+          <h4><span class="it">Misurare picofarad con la FDC2214</span><span class="en">Measuring picofarads with the FDC2214</span></h4>
+          <p><span class="it">Firmware Arduino che dialoga via I²C con la FDC2214, uno strumento virtuale in LabVIEW e una calibrazione per regressione lineare, usando come riferimento un multimetro Keysight da 6½ cifre. Riprogrammando i registri abbiamo quasi triplicato la frequenza di campionamento.</span><span class="en">Arduino firmware talking to the FDC2214 over I²C, a LabVIEW virtual instrument and a linear-regression calibration against a 6½-digit Keysight multimeter. Retuning the registers nearly tripled the sampling rate.</span></p>
+          <ul class="uni__nums mono"><li><b>38 → 111</b> <span class="it">campioni/s</span><span class="en">samples/s</span></li><li>Arduino</li><li>LabVIEW</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--contain"><img src="assets/img/uni-f-simulink.webp" alt="Schema Simulink: pannelli, batteria, casa e rete elettrica" loading="lazy"></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Dynamical Systems Theory · 2023/24</span><span class="en">Dynamical Systems Theory · 2023/24</span></span><span class="uni__who"><span class="it">In coppia</span><span class="en">Pair</span></span></p>
+          <h4><span class="it">Una casa a energia quasi zero, in Simulink</span><span class="en">A nearly zero-energy home, in Simulink</span></h4>
+          <p><span class="it">Il modello di una casa con fotovoltaico, batteria e rete elettrica, messo alla prova in scenari difficili: poco sole, batteria scarica, picchi di consumo di cucina e climatizzazione.</span><span class="en">A model of a home with solar panels, a battery and the grid, stress-tested in hard scenarios: little sun, a flat battery, consumption peaks from cooking and air conditioning.</span></p>
+          <ul class="uni__nums mono"><li>nZEB</li><li>Simulink · Simscape</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--contain"><img src="assets/img/uni-d-pareto.webp" alt="Frontiera di Pareto tra i due obiettivi" loading="lazy"></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Optimization and Control</span><span class="en">Optimization and Control</span></span><span class="uni__who"><span class="it">In coppia</span><span class="en">Pair</span></span></p>
+          <h4><span class="it">Meno scarti nel taglio dell'acciaio</span><span class="en">Less waste when cutting steel</span></h4>
+          <p><span class="it">Partendo da un articolo IEEE su un'azienda che produce tavoli scolastici, abbiamo formulato il taglio delle barre come programmazione lineare a due obiettivi e tracciato la frontiera di Pareto, risolvendo il problema sia con Excel sia con MATLAB.</span><span class="en">Starting from an IEEE paper about a school-desk manufacturer, we cast rod cutting as a two-objective linear program and traced the Pareto front, solving it with both Excel and MATLAB.</span></p>
+          <ul class="uni__nums mono"><li><b>21</b> <span class="it">schemi di taglio</span><span class="en">cutting patterns</span></li><li><b>11</b> <span class="it">soluzioni di Pareto</span><span class="en">Pareto solutions</span></li></ul>
+        </div>
+      </article>
+      <article class="uni rv uni--noimg">
+        
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Statistical & Math. Methods for AI</span><span class="en">Statistical & Math. Methods for AI</span></span><span class="uni__who"><span class="it">In coppia</span><span class="en">Pair</span></span></p>
+          <h4><span class="it">Riconoscere i colori: CNN contro SVM</span><span class="en">Recognising colours: CNN vs SVM</span></h4>
+          <p><span class="it">350 immagini in sette colori, una rete convoluzionale e una SVM one-vs-all su dati compressi con PCA, tutto in MATLAB. La CNN sbaglia meno; la SVM occupa quasi 30 volte meno memoria ed è tre volte più veloce.</span><span class="en">350 images in seven colours, a convolutional network and a one-vs-all SVM on PCA-compressed data, all in MATLAB. The CNN makes fewer mistakes; the SVM uses almost 30 times less memory and runs three times faster.</span></p>
+          <ul class="uni__nums mono"><li><b>CNN 90%</b> · 10 MB</li><li><b>SVM 80%</b> · 364 KB</li></ul>
+        </div>
+      </article>
+      <article class="uni rv uni--noimg">
+        
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Tema d'anno</span><span class="en">Course project</span></span><span class="uni__who"><span class="it">In coppia</span><span class="en">Pair</span></span></p>
+          <h4><span class="it">Identificare un soft robot dalla sola tensione</span><span class="en">Identifying a soft robot from voltage alone</span></h4>
+          <p><span class="it">Sul sistema del paper “Sensorless Proprioception in Multi-DoF Dielectric Elastomer Soft Robots via System-Level Self-Sensing” abbiamo addestrato in MATLAB una rete NARX che stima l'orientamento della piattaforma dalla tensione sugli elastomeri, e abbiamo studiato quanto resta stabile quando si nutre delle proprie previsioni.</span><span class="en">On the system from the paper “Sensorless Proprioception in Multi-DoF Dielectric Elastomer Soft Robots via System-Level Self-Sensing”, we trained a NARX network in MATLAB that estimates the platform orientation from the elastomer voltage, and studied how stable it stays when fed its own predictions.</span></p>
+          <ul class="uni__nums mono"><li>NARX</li><li>MATLAB</li></ul>
+        </div>
+      </article>
+      <article class="uni rv uni--noimg">
+        
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Laurea triennale · 2023</span><span class="en">BSc thesis · 2023</span></span><span class="uni__who"><span class="it">Individuale</span><span class="en">Solo</span></span></p>
+          <h4><span class="it">Un nastro trasportatore con PLC e inverter Siemens</span><span class="en">A conveyor belt with a Siemens PLC and inverter</span></h4>
+          <p><span class="it">Tesi in macchine elettriche: controllo di un motore asincrono trifase con inverter Siemens e PLC per la movimentazione di un nastro trasportatore.</span><span class="en">Thesis in electrical machines: controlling a three-phase induction motor with a Siemens inverter and PLC to drive a conveyor belt.</span></p>
+          <ul class="uni__nums mono"><li>PLC</li><li>Siemens</li></ul>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 

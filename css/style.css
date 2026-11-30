@@ -284,11 +284,26 @@ html[lang="it"] .nav__lang [data-l="it"], html[lang="en"] .nav__lang [data-l="en
 @media (max-width:560px){ .app{flex-direction:column} .app__shot{width:100%;height:220px} .app__shot img{width:50%} }
 
 /* academic */
-.academic{padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(40px,6vw,80px)}
-.acad{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px)}
-.acad li{display:grid;grid-template-columns:36px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line-2);font-size:15.5px;line-height:1.5;color:var(--ink-2)}
-.acad li .mono{color:var(--accent);padding-top:3px}
-@media (max-width:760px){ .acad{grid-template-columns:1fr} }
+.academic{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(48px,6vw,88px)}
+.academic__head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:32px}
+.academic__head .more__label{border:0;padding:0;margin:0}
+.academic__note{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.unis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start}
+.uni{border:1px solid var(--line);border-radius:4px;background:var(--card);overflow:hidden;transition:border-color .3s, transform .5s var(--ease)}
+.uni:hover{border-color:var(--ink-3);transform:translateY(-3px)}
+.uni__img{aspect-ratio:16/9;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.uni__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.uni__img--contain img{object-fit:contain;padding:12px}
+.uni:hover .uni__img img{transform:scale(1.03)}
+.uni__body{padding:20px 22px 22px}
+.uni__meta{display:flex;justify-content:space-between;gap:12px;color:var(--ink-3);margin-bottom:12px;text-transform:none;letter-spacing:0;font-size:12px}
+.uni__who{color:var(--accent-ink);white-space:nowrap}
+.uni h4{font:400 clamp(24px,2.2vw,30px)/1.12 var(--serif);margin-bottom:10px;text-wrap:balance}
+.uni__body>p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.uni__nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.uni__nums li{border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:11.5px;color:var(--ink-2);text-transform:none;letter-spacing:0}
+.uni__nums b{color:var(--ink);font-weight:500}
+@media (max-width:860px){ .unis,.academic__head{grid-template-columns:1fr} }
 
 /* ---------- path ---------- */
 .path{border-top:1px solid var(--line)}
