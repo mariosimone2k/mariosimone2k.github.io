@@ -104,16 +104,15 @@
         </div>
       </header>
 
-      <figure class="hero-shot hero-shot--video rv">
-        <video data-autoplay muted loop playsinline preload="none" poster="assets/img/go2-mesh.webp" src="assets/video/go2-mesh.mp4" aria-label="Teleoperazione del Go2 con l'ambiente ricostruito come mesh"></video>
-        <figcaption class="mono"><span class="it">Guidare il Go2 in VR: l'ambiente si ricostruisce come mesh a partire dalla telecamera del robot. Video accelerato 2×.</span><span class="en">Driving the Go2 in VR: the environment is rebuilt as a mesh from the robot's camera. Played at 2× speed.</span></figcaption>
+      <figure class="hero-shot rv">
+        <img src="assets/img/go2-closeup.webp" alt="Il Go2 simulato in un magazzino in Isaac Sim" width="1920" height="1080" loading="lazy">
       </figure>
 
       <div class="case__cols">
         <div class="case__body rv">
           <ul class="ticks">
             <li><span class="it"><b>Locomozione</b>: policy PPO a 50 Hz che insegue un comando a quattro canali (velocità avanti e laterale, imbardata e inclinazione del corpo), per guardare in alto o in basso mentre cammina.</span><span class="en"><b>Locomotion</b>: a 50 Hz PPO policy tracking a four-channel command (forward and lateral velocity, yaw rate and body pitch), so the robot can look up or down while walking.</span></li>
-            <li><span class="it"><b>Teleoperazione in VR</b>: la telecamera ZED simulata diventa una nuvola di punti filtrata e compressa, trasmessa al visore in tempo reale e ricostruita come mesh per renderla più leggibile. Con questa interfaccia ho raccolto 1668 dimostrazioni da 16 operatori.</span><span class="en"><b>VR teleoperation</b>: the simulated ZED camera becomes a filtered, compressed point cloud streamed to the headset in real time and rebuilt as a mesh to make it easier to read. With it I collected 1668 demonstrations from 16 operators.</span></li>
+            <li><span class="it"><b>Teleoperazione in VR</b>: la telecamera ZED simulata diventa una nuvola di punti filtrata e compressa, trasmessa al visore in tempo reale. Con questa interfaccia ho raccolto 1668 dimostrazioni da 16 operatori.</span><span class="en"><b>VR teleoperation</b>: the simulated ZED camera becomes a filtered, compressed point cloud streamed to the headset in real time. With it I collected 1668 demonstrations from 16 operators.</span></li>
             <li><span class="it"><b>Imitation learning</b>: behavioural cloning contro conditional flow matching per la navigazione con evitamento ostacoli, con memoria di occupazione egocentrica, più una modalità di shared autonomy.</span><span class="en"><b>Imitation learning</b>: behavioural cloning versus conditional flow matching for obstacle-avoiding navigation, with an egocentric occupancy memory, plus a shared-autonomy mode.</span></li>
           </ul>
           <ul class="tags mono"><li>Isaac Lab</li><li>PyTorch</li><li>PPO · skrl</li><li>Flow Matching</li><li>WebXR · Quest 3</li><li>React · Three.js</li><li>Docker</li></ul>
@@ -131,7 +130,7 @@
         <figure><img src="assets/img/go2-vr.webp" alt="Vista dell'operatore nel visore: nuvola di punti del magazzino" width="1280" height="800" loading="lazy"><figcaption class="mono"><span class="it">Cosa vede l'operatore nel visore</span><span class="en">What the operator sees in the headset</span></figcaption></figure>
         <figure><img src="assets/img/go2-pitch.webp" alt="Il Go2 inclina il corpo di 20 gradi verso l'alto" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Inclinazione del corpo a +20°</span><span class="en">Body pitch at +20°</span></figcaption></figure>
         <figure><img src="assets/img/go2-walking.webp" alt="Il Go2 cammina tra gli ostacoli verso un checkpoint" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Navigazione tra gli ostacoli</span><span class="en">Navigating between obstacles</span></figcaption></figure>
-        <figure><img src="assets/img/go2-closeup.webp" alt="Il Go2 nel magazzino simulato in Isaac Sim" width="1920" height="1080" loading="lazy"><figcaption class="mono"><span class="it">Il Go2 nel magazzino di Isaac Sim</span><span class="en">The Go2 in the Isaac Sim warehouse</span></figcaption></figure>
+        <figure><img src="assets/img/go2-warehouse.webp" alt="Panoramica del magazzino simulato con ostacoli" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Il magazzino simulato</span><span class="en">The simulated warehouse</span></figcaption></figure>
       </div>
 
       <div class="figs">

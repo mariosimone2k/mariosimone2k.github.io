@@ -132,7 +132,7 @@
   gsap.to('.stack__c', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.stack', scrub: true } });
 
   // go2 hero shot: slow zoom-out while scrolling through
-  gsap.fromTo('.hero-shot video', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.hero-shot', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.hero-shot img', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.hero-shot', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   // portrait parallax
   gsap.fromTo('.portrait img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.portrait', scrub: true } });
