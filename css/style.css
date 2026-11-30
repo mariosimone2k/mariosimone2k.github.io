@@ -211,8 +211,24 @@ html[lang="it"] .nav__lang [data-l="it"], html[lang="en"] .nav__lang [data-l="en
 .arch__pulse{fill:var(--accent)}
 .plot{margin-top:clamp(24px,3vw,40px)}
 .plot img{width:100%;height:auto;border-radius:4px;border:1px solid var(--line);background:#fff}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .plot img{filter:invert(.9) hue-rotate(180deg) contrast(.95)} }
-:root[data-theme="dark"] .plot img{filter:invert(.9) hue-rotate(180deg) contrast(.95)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #linefollower .plot img{filter:invert(.9) hue-rotate(180deg) contrast(.95)} }
+:root[data-theme="dark"] #linefollower .plot img{filter:invert(.9) hue-rotate(180deg) contrast(.95)}
+
+/* go2 */
+.hero-shot{border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:var(--bg-2)}
+.hero-shot img{width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.kpis--table .kpi p{font-size:13.5px;color:var(--ink-2);line-height:1.45;margin-top:6px}
+.kpi b small.soft{background:none;color:var(--ink-3);border:1px solid var(--line);padding:3px 7px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(40px,5vw,72px)}
+.shots figure{min-width:0}
+.shots img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:4px;transition:transform .8s var(--ease)}
+.shots figure:hover img{transform:scale(1.03)}
+.shots figcaption{margin-top:10px;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:12px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:clamp(40px,5vw,72px);align-items:start}
+.figs .plot{margin:0}
+.figs .plot:first-child{grid-row:span 2}
+#go2 .notice{margin-top:clamp(32px,4vw,56px);max-width:62ch}
+@media (max-width:900px){ .shots{grid-template-columns:1fr 1fr} .figs{grid-template-columns:1fr} .figs .plot:first-child{grid-row:auto} }
 
 /* vitacam stack */
 .stack{position:relative;aspect-ratio:1/0.92}

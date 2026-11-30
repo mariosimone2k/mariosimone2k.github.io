@@ -37,9 +37,6 @@
       ? { offsetX: 0.04, offsetY: 0.14, scale: 1.25, dist: 3.0, density: 0.7 }
       : { offsetX: 0.22, offsetY: -0.08, scale: 1.45, dist: 2.9 });
     heroCloud.start();
-    const go2 = document.getElementById('go2Cloud');
-    const g = new PointCloudRobot(go2, { offsetX: 0, offsetY: 0.12, yaw: 0.9, pitch: 0.36, dist: 2.3, scale: 1.9, interactive: false, density: 0.9 });
-    g.start();
   }
 
   /* ---------- line-follower reel ---------- */
@@ -124,6 +121,9 @@
   gsap.to('.stack__a', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.stack', scrub: true } });
   gsap.to('.stack__b', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.stack', scrub: true } });
   gsap.to('.stack__c', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.stack', scrub: true } });
+
+  // go2 hero shot: slow zoom-out while scrolling through
+  gsap.fromTo('.hero-shot img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.hero-shot', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   // portrait parallax
   gsap.fromTo('.portrait img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.portrait', scrub: true } });
