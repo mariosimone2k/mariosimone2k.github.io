@@ -415,3 +415,10 @@ html.js.anim .rv{opacity:0;transform:translateY(28px)}
 
 .svgfig .dot{animation:svdot 6s ease-in-out infinite both}
 @keyframes svdot{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
+
+/* facts as links to the projects */
+a.fact{display:block;color:inherit;text-decoration:none;transition:background .3s}
+a.fact:hover{background:var(--bg-2)}
+a.fact:hover .fact__go{color:var(--accent)}
+.fact sup{white-space:nowrap}
+.fact__go{display:inline-block;margin-top:14px;color:var(--ink-3);font-size:11.5px;transition:color .3s}

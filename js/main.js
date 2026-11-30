@@ -5,6 +5,19 @@
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   if (hasGsap && !reduced) root.classList.add('anim');
 
+  /* ---------- numbers: decimals with the separator of the current language ---------- */
+  function formatNum(v, el) {
+    const dec = +(el.dataset.dec || 0);
+    const s = dec ? v.toFixed(dec) : String(Math.round(v));
+    return root.lang === 'it' ? s.replace('.', ',') : s;
+  }
+  function refreshNums() {
+    document.querySelectorAll('.num').forEach(function (el) {
+      const shown = parseFloat(el.textContent.replace(',', '.'));
+      if (Number.isFinite(shown)) el.textContent = formatNum(shown, el);
+    });
+  }
+
   /* ---------- language ---------- */
   const labels = { it: { Ovale: 'Ovale', Rettangolo: 'Rettangolo', circuit: 'Circuito' }, en: { Ovale: 'Oval', Rettangolo: 'Rectangle', circuit: 'Track' } };
   function setLang(l) {
@@ -12,9 +25,11 @@
     try { localStorage.setItem('lang', l); } catch (e) { /* storage unavailable */ }
     document.title = l === 'it' ? "Mario Simone — Ingegnere dell'Automazione" : 'Mario Simone — Automation Engineer';
     updateReelLabel();
+    refreshNums();
     if (hasGsap) ScrollTrigger.refresh();
   }
   document.getElementById('langBtn').addEventListener('click', function () { setLang(root.lang === 'it' ? 'en' : 'it'); });
+  refreshNums();
 
   /* ---------- nav: hide on scroll down, progress bar ---------- */
   const nav = document.getElementById('nav'), bar = document.getElementById('progress');
@@ -122,7 +137,7 @@
     const to = +el.dataset.to, obj = { v: 0 };
     ScrollTrigger.create({
       trigger: el, start: 'top 90%', once: true,
-      onEnter: function () { gsap.to(obj, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: function () { el.textContent = Math.round(obj.v); } }); }
+      onEnter: function () { gsap.to(obj, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: function () { el.textContent = formatNum(obj.v, el); } }); }
     });
   });
 
