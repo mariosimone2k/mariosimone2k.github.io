@@ -34,6 +34,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72p
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 img,video,canvas,svg{display:block;max-width:100%}
+img,video{height:auto}
 a{color:inherit}
 h1,h2,h3,h4,h5,p,ul,ol,figure,dl,dd{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -410,4 +411,4 @@ html.js.anim .rv{opacity:0;transform:translateY(28px)}
 .certs p{font-size:15.5px;line-height:1.55}
 .about .path__body .skills{margin-top:clamp(32px,4vw,56px)}
 @media (max-width:860px){ .group-head{grid-template-columns:1fr} .shots--3{grid-template-columns:1fr 1fr} }
-@media (max-width:620px){ .nav__links a:nth-child(2){display:inline} .nav__links a:nth-child(1),.nav__links a:nth-child(3){display:none} }
+@media (max-width:620px){ .nav__links a:nth-child(3){display:inline} .nav__links a:nth-child(1),.nav__links a:nth-child(2){display:none} }
