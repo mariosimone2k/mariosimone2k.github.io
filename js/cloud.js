@@ -121,7 +121,7 @@
     const cxp = w * (.5 + o.offsetX), cyp = h * (.5 + o.offsetY), f = this.f, dist = o.dist;
     const ink = this.ink, accent = this.accent, muted = this.muted;
     const sz = Math.max(1, 1.25 * this.dpr), sz2 = sz * 1.35;
-    const W0 = 6.0, travel = t * .5;
+    const W0 = 6.0, travel = t * .22; // ground speed = stance foot speed, so the feet do not slide
     const bob = Math.sin(t * W0 * 2) * .006;
     const sweep = (t * 1.2) % (Math.PI * 2);
 
@@ -158,8 +158,9 @@
     for (let l = 0; l < 4; l++) {
       const hp = this.hips[l], side = Math.sign(hp[2]);
       const ph = t * W0 + this.phase[l], s = Math.sin(ph), c = Math.cos(ph), lift = c > 0 ? c : 0;
-      const a = .72 + .2 * s - lift * .12;     // thigh, from vertical, swinging backwards
-      const b = .78 - .2 * s + lift * .75;     // calf, forwards
+      // stance (lift = 0): the foot pushes backwards under the body; swing: it lifts and comes forward
+      const a = .72 - .2 * s - lift * .12;     // thigh angle from vertical (towards the back)
+      const b = .78 + .2 * s + lift * .75;     // calf angle (towards the front)
       const hx = hp[0], hy = hp[1] + bob + .03, hz = hp[2] + side * .03;
       const kx = hx - Math.sin(a) * L1, ky = hy - Math.cos(a) * L1;
       const fx = kx + Math.sin(b) * L2, fy = ky - Math.cos(b) * L2;
