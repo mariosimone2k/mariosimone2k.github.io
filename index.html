@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mario Simone — Ingegnere dell'Automazione</title>
+<meta name="description" content="Mario Simone, ingegnere dell'automazione. Robotica mobile, controllo, reinforcement e imitation learning, sistemi embedded.">
+<meta name="author" content="Mario Simone">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mariosimone2k.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mario Simone — Ingegnere dell'Automazione">
+<meta property="og:description" content="Robotica mobile, controllo, reinforcement e imitation learning, sistemi embedded.">
+<meta property="og:url" content="https://mariosimone2k.github.io/">
+<meta property="og:image" content="https://mariosimone2k.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=202612011800">
+<script>
+  (function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+  if(!l){l=(navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en'}
+  document.documentElement.lang=l;document.documentElement.classList.add('js')})();
+</script>
+</head>
+<body>
+<a class="skip" href="#work"><span class="it">Vai ai progetti</span><span class="en">Skip to work</span></a>
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="#top" aria-label="Mario Simone">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 29V11l6 10 6-10v18M25 27.5c1.4 1.2 3.1 1.8 4.8 1.6 2-.3 3.2-1.6 3-3.4-.2-1.7-1.6-2.4-3.6-3-2.3-.7-3.8-1.5-3.8-3.6 0-1.9 1.6-3.3 3.7-3.3 1.4 0 2.7.5 3.6 1.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="Sezioni">
+    <a href="#about"><span class="it">Chi sono</span><span class="en">About</span></a>
+    <a href="#path"><span class="it">Percorso</span><span class="en">Background</span></a>
+    <a href="#work"><span class="it">Progetti</span><span class="en">Work</span></a>
+    <a href="#contact"><span class="it">Contatti</span><span class="en">Contact</span></a>
+  </nav>
+  <button class="nav__lang" id="langBtn" type="button" aria-label="Cambia lingua / Switch language">
+    <span data-l="it">IT</span><span class="sep">/</span><span data-l="en">EN</span>
+  </button>
+  <div class="nav__progress" id="progress"></div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas class="hero__cloud" id="heroCloud" aria-hidden="true"></canvas>
+  <div class="wrap hero__inner">
+    <p class="hero__eyebrow mono">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="it">Disponibile da subito · aperto a trasferimenti</span>
+      <span class="en">Available now · open to relocation</span>
+    </p>
+    <h1 class="hero__title">
+      <span class="ln"><span>Mario</span></span>
+      <span class="ln"><span><em>Simone</em></span></span>
+    </h1>
+    <div class="hero__lede">
+      <p class="it">Ingegnere dell'automazione. Costruisco robot e insegno loro a muoversi, dalla simulazione fino al mondo reale.</p>
+      <p class="en">Automation engineer. I build robots and teach them to move, from simulation all the way to the real world.</p>
+    </div>
+    <dl class="hero__meta mono">
+      <div><dt><span class="it">Formazione</span><span class="en">Education</span></dt><dd><span class="it">LM Ing. Automazione, Master in Robotica, LT Ing. Informatica e dell'Automazione</span><span class="en">MSc Automation Eng., Short Master in Robotics, BSc Computer &amp; Automation Eng.</span></dd></div>
+      <div><dt><span class="it">Base</span><span class="en">Based in</span></dt><dd>Matera, IT</dd></div>
+    </dl>
+  </div>
+  <a class="hero__scroll mono" href="#work"><span class="it">Scorri</span><span class="en">Scroll</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="path about" id="about">
+  <div class="wrap sec-head">
+    <span class="mono idx">(01)</span>
+    <h2 class="rv"><span class="it">Chi <em>sono</em></span><span class="en">About <em>me</em></span></h2>
+  </div>
+  <div class="wrap path__grid">
+    <figure class="portrait rv">
+      <img src="assets/img/mario.webp" alt="Ritratto di Mario Simone" width="900" height="1200" loading="lazy">
+    </figure>
+    <div class="path__body">
+      <p class="path__intro rv"><span class="it">Sono cresciuto in Basilicata, dove le cose si fanno con la testa ed il cuore. </span><span class="en">I grew up in Basilicata, where things get done with the head and the heart.</span></p>
+
+      <div class="skills">
+        <div class="rv"><h5 class="mono"><span class="it">Controllo e robotica</span><span class="en">Control &amp; robotics</span></h5><p><span class="it">Controllo robusto, modellazione e identificazione, robotica mobile e manipolatori, ottimizzazione</span><span class="en">Robust control, modelling and identification, mobile robots and manipulators, optimisation</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Apprendimento</span><span class="en">Learning</span></h5><p><span class="it">Machine Learning, Agent Based for Artificial Intelligence, Reinforcement learning, Imitation learning</span><span class="en">Machine Learning, Agent Based for Artificial Intelligence, Reinforcement learning, Imitation learning</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Software e simulazione</span><span class="en">Software &amp; simulation</span></h5><p>Python, C/C++, MATLAB/Simulink, ROS 2, micro-ROS, Isaac Sim / Isaac Lab, Docker, Git</p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Embedded e industria</span><span class="en">Embedded &amp; industrial</span></h5><p><span class="it">STM32, FreeRTOS, Raspberry Pi, PLC e inverter Siemens, stampa 3D</span><span class="en">STM32, FreeRTOS, Raspberry Pi, Siemens PLCs and inverters, 3D printing</span></p></div>
+        <div class="rv"><h5 class="mono"><span class="it">Lingue</span><span class="en">Languages</span></h5><p><span class="it">Italiano madrelingua, inglese B2</span><span class="en">Italian (native), English (B2)</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATH ============ -->
+<section class="path path--timeline" id="path">
+  <div class="wrap sec-head">
+    <span class="mono idx">(02)</span>
+    <h2 class="rv"><span class="it">Percorso</span><span class="en">Background</span></h2>
+  </div>
+  <div class="wrap path__timeline">
+      <ol class="tl">
+        <li class="rv"><time class="mono">2026</time><div><h4><span class="it">Laurea Magistrale in Ingegneria dell'Automazione</span><span class="en">MSc in Automation Engineering</span></h4><p>Politecnico di Bari · <b>110 e lode</b></p><p class="sub"><span class="it">Tesi in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span><span class="en">Thesis in Mobile Robotics: Immersive Teleoperation and Imitation Learning for Quadruped Navigation.</span></p></div></li>
+        <li class="rv"><time class="mono">2025</time><div><h4><span class="it">Short Master in Robotica</span><span class="en">Short Master in Robotics</span></h4><p>Politecnico di Bari · <span class="it">100 ore</span><span class="en">100 hours</span></p></div></li>
+        <li class="rv"><time class="mono">2024</time><div><h4>WeAreDevelopers World Congress</h4><p><span class="it">Berlino</span><span class="en">Berlin</span></p></div></li>
+        <li class="rv"><time class="mono">2023</time><div><h4><span class="it">Vincitore, categoria Innovazione</span><span class="en">Winner, Innovation category</span></h4><p>Ideathon OVS · Politecnico di Bari</p></div></li>
+        <li class="rv"><time class="mono">2023</time><div><h4><span class="it">Laurea Triennale in Ingegneria Informatica e dell'Automazione</span><span class="en">BSc in Computer and Automation Engineering</span></h4><p>Politecnico di Bari</p></div></li>
+        <li class="rv"><time class="mono">2017</time><div><h4>Erasmus+ KA219</h4><p><span class="it">Progetto europeo “L'effet papillon”, Polonia</span><span class="en">European project “L'effet papillon”, Poland</span></p></div></li>
+      </ol>
+      <div class="certs">
+        <div class="rv"><h5 class="mono"><span class="it">Certificazioni</span><span class="en">Certificates</span></h5><p>Cambridge English BULATS · EIPASS 7 <span class="it">moduli</span><span class="en">modules</span> · BLSD</p></div>
+      </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work" id="work">
+  <div class="wrap sec-head">
+    <span class="mono idx">(03)</span>
+    <h2 class="rv"><span class="it">Progetti <em>selezionati</em></span><span class="en">Selected <em>works</em></span></h2>
+    <p class="sec-head__note rv"><span class="it">Codice privato, demo su richiesta: te li mostro volentieri in un colloquio.</span><span class="en">Code is private and demos are on request; I'm glad to walk you through them in an interview.</span></p>
+  </div>
+
+  <!-- ---- 01 Go2 ---- -->
+  <article class="case" id="go2">
+    <div class="wrap">
+      <header class="case__head case__head--wide">
+        <p class="case__meta mono"><span>01</span><span class="it">Tesi magistrale · Politecnico di Bari · 2026</span><span class="en">MSc thesis · Politecnico di Bari · 2026</span></p>
+        <h3 class="rv"><span class="it">Teleoperazione immersiva e imitation learning per un robot quadrupede</span><span class="en">Immersive teleoperation and imitation learning for a quadruped robot</span></h3>
+        <div class="case__body case__body--wide rv">
+          <p class="it">Sei mesi di tesi intorno a una domanda: un robot può apprendere il movimento dalle persone?</p>
+          <p class="en">Six months of thesis work around one question: can a robot learn to move by watching how people drive it?</p>
+        </div>
+      </header>
+
+      <figure class="hero-shot rv">
+        <img src="assets/img/go2-closeup.webp" alt="Il Go2 simulato in un magazzino in Isaac Sim" width="1920" height="1080" loading="lazy">
+      </figure>
+
+      <div class="case__cols">
+        <div class="case__body rv">
+          <ul class="ticks">
+            <li><span class="it"><b>Locomozione</b>: policy PPO a 50 Hz che insegue un comando a quattro canali (velocità longitudinale e laterale, imbardata e inclinazione del corpo), per guardare in alto o in basso mentre cammina.</span><span class="en"><b>Locomotion</b>: a 50 Hz PPO policy tracking a four-channel command (longitudinal and lateral velocity, yaw rate and body pitch), so the robot can look up or down while walking.</span></li>
+            <li><span class="it"><b>Teleoperazione in VR</b>: la telecamera ZED simulata diventa una nuvola di punti filtrata e compressa, trasmessa al visore in tempo reale. Con questa interfaccia ho raccolto un dataset da 50+ operatori.</span><span class="en"><b>VR teleoperation</b>: the simulated ZED camera becomes a filtered, compressed point cloud streamed to the headset in real time. With it I collected a dataset from 50+ operators.</span></li>
+            <li><span class="it"><b>Imitation learning</b>: behavioural cloning contro conditional flow matching per la navigazione con evitamento ostacoli più una modalità di shared autonomy.</span><span class="en"><b>Imitation learning</b>: behavioural cloning versus conditional flow matching for obstacle-avoiding navigation, plus a shared-autonomy mode.</span></li>
+          </ul>
+          <ul class="tags mono"><li>Isaac Lab</li><li>PyTorch</li><li>PPO · skrl</li><li>Flow Matching</li><li>WebXR · Quest 3</li><li>React · Three.js</li><li>Docker</li></ul>
+        </div>
+      </div>
+
+      <div class="shots rv">
+        <figure><img src="assets/img/go2-mesh.webp" alt="Vista dell'operatore: l'ambiente ricostruito come mesh attorno al Go2" width="1376" height="744" loading="lazy"><figcaption class="mono"><span class="it">La vista dell'operatore, con l'ambiente ricostruito come mesh</span><span class="en">The operator's view, with the environment rebuilt as a mesh</span></figcaption></figure>
+        <figure><img src="assets/img/go2-pitch.webp" alt="Il Go2 inclina il corpo di 20 gradi verso l'alto" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Inclinazione del corpo a +20°</span><span class="en">Body pitch at +20°</span></figcaption></figure>
+        <figure><img src="assets/img/go2-walking.webp" alt="Il Go2 cammina tra gli ostacoli verso un checkpoint" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Navigazione tra gli ostacoli</span><span class="en">Navigating between obstacles</span></figcaption></figure>
+        <figure><img src="assets/img/go2-warehouse.webp" alt="Panoramica del magazzino simulato con ostacoli" width="1280" height="720" loading="lazy"><figcaption class="mono"><span class="it">Il magazzino simulato</span><span class="en">The simulated warehouse</span></figcaption></figure>
+      </div>
+
+      <p class="notice mono rv"><span class="it">Un articolo che estende la tesi è in preparazione con il gruppo di ricerca del Politecnico di Bari.</span><span class="en">A paper extending the thesis is in preparation with the research group at Politecnico di Bari.</span></p>
+    </div>
+  </article>
+
+  <!-- ---- 02 BSc thesis ---- -->
+  <article class="case" id="bsc">
+    <div class="wrap">
+      <header class="case__head case__head--wide">
+        <p class="case__meta mono"><span>02</span><span class="it">Tesi triennale · Politecnico di Bari · 2023</span><span class="en">BSc thesis · Politecnico di Bari · 2023</span></p>
+        <h3 class="rv"><span class="it">Un nastro trasportatore governato da PLC e inverter Siemens</span><span class="en">A conveyor belt run by a Siemens PLC and inverter</span></h3>
+        <div class="case__body case__body--wide rv">
+          <p class="it">La tesi in macchine elettriche con cui ho chiuso la triennale: un banco di laboratorio che simula un nastro trasportatore industriale. Il PLC legge le informazioni derivanti dai sensori, decide e comanda il motore attraverso l'inverter, mentre un pannello operatore mostra tutto in tempo reale.</p>
+          <p class="en">The electrical-machines thesis that closed my BSc: a lab bench that simulates an industrial conveyor belt. The PLC reads data from sensors, decides and drives the motor through the inverter, while an operator panel shows everything in real time.</p>
+        </div>
+      </header>
+
+      <figure class="hero-shot hero-shot--video hero-shot--wide rv">
+        <video data-autoplay muted loop playsinline preload="none" poster="assets/img/bsc-conveyor.webp" src="assets/video/bsc-conveyor.mp4" aria-label="Il banco in funzione: contattiera dei sensori, inverter, motori e pannello HMI"></video>
+        <figcaption class="mono"><span class="it">Il banco in funzione: contattiera dei sensori, inverter a 1200 giri/min, motori e pannello HMI · video accelerato 1,5×</span><span class="en">The bench running: sensor switch board, inverter at 1200 rpm, motors and HMI panel · 1.5× speed</span></figcaption>
+      </figure>
+
+      <div class="case__cols">
+        <div class="case__body rv">
+          <ul class="ticks">
+            <li><span class="it">PLC Siemens S7-1200 (CPU 1215C DC/DC/DC, 14 ingressi e 10 uscite) programmato in ladder.</span><span class="en">Siemens S7-1200 PLC (CPU 1215C DC/DC/DC, 14 inputs and 10 outputs) programmed in ladder.</span></li>
+            <li><span class="it">Inverter Sinamics CU250S-2PN che comanda un motore asincrono trifase da 1500 giri/min.</span><span class="en">Sinamics CU250S-2PN inverter driving a 1500 rpm three-phase induction motor.</span></li>
+            <li><span class="it">Sensori simulati con una contattiera: posizione, lunghezza, peso e colore degli oggetti, tempo di scansione e conteggio per colore.</span><span class="en">Sensors simulated with a switch board: each object's position, length, weight and colour, scan time and per-colour count.</span></li>
+            <li><span class="it">Pannello SIMATIC HMI KTP700 Basic pensato per un operatore non esperto: luci di stato, colore e peso dell'oggetto, contatori per colore e tempo senza nuovi oggetti.</span><span class="en">SIMATIC HMI KTP700 Basic panel designed for a non-expert operator: status lights, object colour and weight, per-colour counters and idle time.</span></li>
+          </ul>
+          <ul class="tags mono"><li>S7-1200 · Ladder</li><li>Sinamics CU250S</li><li>HMI KTP700</li><li><span class="it">Motore asincrono</span><span class="en">Induction motor</span></li></ul>
+        </div>
+        <figure class="case__photo rv">
+          <img src="assets/img/bsc-bench.webp" alt="Il banco di laboratorio con contattiera, alimentatori, PLC, inverter e motori" width="1800" height="831" loading="lazy">
+          <figcaption class="mono"><span class="it">Il banco di laboratorio</span><span class="en">The lab bench</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="shots shots--3 rv">
+        <figure><img src="assets/img/bsc-hmi-welcome.webp" alt="Pannello HMI: schermata di benvenuto" width="939" height="733" loading="lazy"><figcaption class="mono"><span class="it">HMI · benvenuto</span><span class="en">HMI · welcome</span></figcaption></figure>
+        <figure><img src="assets/img/bsc-hmi-signal.webp" alt="Pannello HMI: luci di stato, colore rilevato e peso in grammi" width="935" height="726" loading="lazy"><figcaption class="mono"><span class="it">HMI · stato, colore e peso</span><span class="en">HMI · status, colour and weight</span></figcaption></figure>
+        <figure><img src="assets/img/bsc-hmi-counters.webp" alt="Pannello HMI: contatori degli oggetti per colore e tempo senza nuovi oggetti" width="930" height="729" loading="lazy"><figcaption class="mono"><span class="it">HMI · contatori e temporizzatore</span><span class="en">HMI · counters and timer</span></figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---- 03 Line follower ---- -->
+  <article class="case" id="linefollower">
+    <div class="wrap">
+      <header class="case__head case__head--wide">
+        <p class="case__meta mono"><span>03</span><span class="it">Robotica embedded · 2026</span><span class="en">Embedded robotics · 2026</span></p>
+        <h3 class="rv"><span class="it">Un line follower costruito da zero, con micro-ROS</span><span class="en">A line follower built from scratch, with micro-ROS</span></h3>
+        <div class="case__body case__body--wide rv">
+          <p class="it">Un robot costruito dal telaio al firmware. Ho disegnato alcuni pezzi del telaio in OpenSCAD e li ho stampati in 3D, ho saldato i cablaggi a mano e scritto il firmware.</p>
+          <p class="en">A robot built from chassis to firmware. I designed some of the chassis parts in OpenSCAD and 3D-printed them, hand-soldered the wiring and wrote the firmware.</p>
+        </div>
+      </header>
+
+      <div class="reel rv" id="reel">
+        <figure class="reel__main">
+          <div class="reel__bg" id="reelBg" style="background-image:url(assets/img/bee-monza.webp)"></div>
+          <video id="reelVideo" muted loop playsinline preload="metadata" poster="assets/img/bee-monza.webp" src="assets/video/bee-monza.mp4"></video>
+          <figcaption class="mono"><span id="reelLabel">Circuito “Monza”</span></figcaption>
+        </figure>
+        <div class="reel__thumbs" role="tablist" aria-label="Circuiti">
+          <button class="is-on" data-v="monza" data-l="Monza"><img src="assets/img/bee-monza.webp" alt="" loading="lazy"><span class="mono">Monza</span></button>
+          <button data-v="o" data-l="Ovale"><img src="assets/img/bee-o.webp" alt="" loading="lazy"><span class="mono">Ovale</span></button>
+          <button data-v="s" data-l="S"><img src="assets/img/bee-s.webp" alt="" loading="lazy"><span class="mono">S</span></button>
+          <button data-v="rettangolo" data-l="Rettangolo"><img src="assets/img/bee-rettangolo.webp" alt="" loading="lazy"><span class="mono">Rettangolo</span></button>
+          <button data-v="l" data-l="L"><img src="assets/img/bee-l.webp" alt="" loading="lazy"><span class="mono">L</span></button>
+        </div>
+      </div>
+
+      <div class="case__cols">
+        <div class="case__body rv">
+          <p class="it">Tre livelli: una NUCLEO-STM32F446RE che legge i sensori e comanda i motori, un Raspberry Pi 3B+ che fa da ponte e una stazione ROS 2 su PC da cui si osserva e si tara tutto.</p>
+          <p class="en">Three layers: a NUCLEO-STM32F446RE that reads the sensors and drives the motors, a Raspberry Pi 3B+ acting as a bridge, and a ROS 2 station on a PC to watch and tune everything.</p>
+          <ul class="tags mono"><li>STM32 · C</li><li>FreeRTOS</li><li>micro-ROS</li><li>ROS 2</li><li>Raspberry Pi</li><li>OpenSCAD</li><li>Python</li></ul>
+        </div>
+      </div>
+
+      <figure class="arch rv" aria-label="Architettura del sistema">
+        <svg viewBox="0 0 1000 220" role="img">
+          <title>STM32 → micro-ROS su seriale → Raspberry Pi → DDS su Wi-Fi → PC con ROS 2</title>
+          <g class="arch__node"><rect x="10" y="40" width="250" height="140" rx="4"/><text x="30" y="72" class="t">STM32 NUCLEO</text><text x="30" y="102">FreeRTOS · PID 100 Hz</text><text x="30" y="126">IR array · MPU6050</text><text x="30" y="150">L298N · PWM</text></g>
+          <g class="arch__node"><rect x="375" y="40" width="250" height="140" rx="4"/><text x="395" y="72" class="t">Raspberry Pi</text><text x="395" y="102">micro-ROS agent</text><text x="395" y="126">Docker</text></g>
+          <g class="arch__node"><rect x="740" y="40" width="250" height="140" rx="4"/><text x="760" y="72" class="t">PC · ROS 2</text><text x="760" y="102">/pid_tune · /auto_speed</text><text x="760" y="126">teleop · plotter</text><text x="760" y="150">report automatici</text></g>
+          <g class="arch__link"><path d="M262 110H373"/><text x="275" y="98">UART / USB</text></g>
+          <g class="arch__link"><path d="M627 110H738"/><text x="640" y="98">DDS · Wi-Fi</text></g>
+          <circle class="arch__pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M262 110H373 M627 110H738"/></circle>
+        </svg>
+      </figure>
+
+    </div>
+  </article>
+
+  <!-- ---- Academic ---- -->
+  <div class="wrap academic" id="university">
+    <div class="academic__head">
+      <p class="mono more__label"><span class="it">Progetti universitari</span><span class="en">University projects</span></p>
+      <p class="academic__note"><span class="it">Dai corsi della magistrale.</span><span class="en">From my MSc courses.</span></p>
+    </div>
+    <div class="unis">
+      <article class="uni rv">
+        <figure class="uni__img uni__img--arm"><canvas data-arm role="img" aria-label="Animazione del manipolatore planare a tre bracci che si muove da q = [0, 0, 0] a [90°, 45°, −45°] in 5 secondi"></canvas><span class="arm__readout mono" aria-hidden="true"></span><span class="arm__tag mono">q(0) = [0, 0, 0] → q(5) = [π/2, π/4, −π/4]</span></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Robotica · 2025/26</span><span class="en">Robotics · 2025/26</span></span><span class="uni__who"><span class="it">Individuale</span><span class="en">Solo</span></span></p>
+          <h4><span class="it">Controllo robusto per un manipolatore a tre giunti</span><span class="en">Robust control for a three-joint manipulator</span></h4>
+          <p><span class="it">Due controllori sliding mode, discontinuo e con boundary layer, in MATLAB/Simulink.</span><span class="en">Two sliding-mode controllers, discontinuous and boundary-layer, in MATLAB/Simulink.</span></p>
+          <ul class="uni__nums mono"><li><b>−99,6%</b> chattering</li><li><b>&lt; 0,0025 rad</b> RMSE</li><li>Simulink</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--svg"><svg class="svgfig" viewBox="0 0 640 360" role="img" aria-label="Smart grid a stella con un produttore e tre consumatori">
+<text x="20" y="28" text-anchor="start" class="it ">rete a stella · 4 nodi · 60 000 scenari</text><text x="20" y="28" text-anchor="start" class="en ">star grid · 4 nodes · 60,000 scenarios</text>
+<line class="ln mu" x1="320" y1="176" x2="130" y2="104"/><line class="ln ac flow" x1="320" y1="176" x2="130" y2="104"/><line class="ln mu" x1="320" y1="176" x2="510" y2="104"/><line class="ln ac flow" x1="320" y1="176" x2="510" y2="104"/><line class="ln mu" x1="320" y1="176" x2="320" y2="314"/><line class="ln ac flow" x1="320" y1="176" x2="320" y2="314"/>
+<circle class="ln bgf" cx="320" cy="176" r="44"/>
+<line class="ln" x1="320" y1="170" x2="320" y2="206" style="stroke-width:3"/>
+<g class="spin" style="transform-origin:320px 170px"><line class="ln" x1="320" y1="170" x2="320" y2="144" transform="rotate(0 320 170)" stroke-linecap="round" style="stroke-width:3"/><line class="ln" x1="320" y1="170" x2="320" y2="144" transform="rotate(120 320 170)" stroke-linecap="round" style="stroke-width:3"/><line class="ln" x1="320" y1="170" x2="320" y2="144" transform="rotate(240 320 170)" stroke-linecap="round" style="stroke-width:3"/></g>
+<circle class="fa" cx="320" cy="170" r="4"/>
+<text x="374" y="180" text-anchor="start" class="it ">produttore</text><text x="374" y="180" text-anchor="start" class="en ">producer</text>
+<g transform="translate(130,96)"><path class="ln bgf" d="M-24 6 L0 -16 L24 6 V30 H-24 Z"/><rect class="fl" x="-5" y="16" width="10" height="14"/></g><g transform="translate(510,96)"><path class="ln bgf" d="M-24 6 L0 -16 L24 6 V30 H-24 Z"/><rect class="fl" x="-5" y="16" width="10" height="14"/></g><g transform="translate(320,306)"><path class="ln bgf" d="M-24 6 L0 -16 L24 6 V30 H-24 Z"/><rect class="fl" x="-5" y="16" width="10" height="14"/></g><text x="130" y="148" text-anchor="middle" class="it ">consumatore</text><text x="130" y="148" text-anchor="middle" class="en ">consumer</text><text x="510" y="148" text-anchor="middle" class="it ">consumatore</text><text x="510" y="148" text-anchor="middle" class="en ">consumer</text><text x="366" y="320" text-anchor="start" class="it ">consumatore</text><text x="366" y="320" text-anchor="start" class="en ">consumer</text>
+<g transform="translate(440,250)"><rect class="ln bgf" x="0" y="0" width="180" height="58" rx="6"/><text x="12" y="22" text-anchor="start" class="it strong">stabile?</text><text x="12" y="22" text-anchor="start" class="en strong">stable?</text><text x="12" y="42" text-anchor="start" class="it ">τ · p · g  →  SVC RBF</text><text x="12" y="42" text-anchor="start" class="en ">τ · p · g  →  SVC RBF</text></g>
+</svg></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Foundations of ML · 2023/24</span><span class="en">Foundations of ML · 2023/24</span></span><span class="uni__who"><span class="it">Individuale</span><span class="en">Solo</span></span></p>
+          <h4><span class="it">Prevedere la stabilità di una smart grid</span><span class="en">Predicting smart-grid stability</span></h4>
+          <p><span class="it">Nove classificatori, dalla regressione logistica alle reti neurali, su 60 000 simulazioni di una rete a quattro nodi, con riduzione PCA.</span><span class="en">Nine classifiers, from logistic regression to neural networks, on 60,000 simulations of a four-node grid, with PCA reduction.</span></p>
+          <ul class="uni__nums mono"><li><b>98,4%</b> SVC RBF</li><li><b>F1 0,978</b></li><li>SVD · PCA</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--svg"><svg class="svgfig" viewBox="0 0 640 360" role="img" aria-label="Arduino collegato in I2C alla scheda FDC2214 con un condensatore, e retta di calibrazione rispetto al multimetro Keysight">
+<text x="20" y="28" text-anchor="start" class="it ">I²C · FDC2214 · calibrazione su 8 condensatori</text><text x="20" y="28" text-anchor="start" class="en ">I²C · FDC2214 · calibration on 8 capacitors</text>
+<g transform="translate(26,118)">
+  <rect class="ln bgf" x="0" y="0" width="186" height="132" rx="8"/>
+  <rect class="ln" x="-12" y="18" width="24" height="30" rx="2"/>
+  <rect class="ln" x="-8" y="88" width="20" height="26" rx="3"/>
+  <rect class="fl" x="78" y="62" width="78" height="20" rx="2"/>
+  <rect class="fm" x="40" y="10" width="7" height="7"/><rect class="fm" x="52" y="10" width="7" height="7"/><rect class="fm" x="64" y="10" width="7" height="7"/><rect class="fm" x="76" y="10" width="7" height="7"/><rect class="fm" x="88" y="10" width="7" height="7"/><rect class="fm" x="100" y="10" width="7" height="7"/><rect class="fm" x="112" y="10" width="7" height="7"/><rect class="fm" x="124" y="10" width="7" height="7"/><rect class="fm" x="136" y="10" width="7" height="7"/><rect class="fm" x="148" y="10" width="7" height="7"/><rect class="fm" x="160" y="10" width="7" height="7"/><rect class="fm" x="172" y="10" width="7" height="7"/>
+  <rect class="fm" x="96" y="114" width="7" height="7"/><rect class="fm" x="108" y="114" width="7" height="7"/><rect class="fm" x="120" y="114" width="7" height="7"/><rect class="fm" x="132" y="114" width="7" height="7"/><rect class="fm" x="144" y="114" width="7" height="7"/><rect class="fm" x="156" y="114" width="7" height="7"/>
+  <circle class="ln" cx="40" cy="70" r="9"/>
+</g>
+<text x="119" y="276" text-anchor="middle" class="it ">Arduino Uno</text><text x="119" y="276" text-anchor="middle" class="en ">Arduino Uno</text>
+<path class="ln ac flow" d="M182 128 C230 112 236 160 286 150"/>
+<path class="ln mu flow" d="M170 128 C226 96 240 178 286 168"/>
+<path class="ln mu" d="M158 128 C214 80 246 196 286 186" style="stroke-dasharray:2 4"/>
+<text x="236" y="112" text-anchor="middle" class="it strong">I²C</text><text x="236" y="112" text-anchor="middle" class="en strong">I²C</text>
+<g transform="translate(286,128)">
+  <path class="ln bgf" d="M10 0 H110 A10 10 0 0 1 120 10 V110 A10 10 0 0 1 110 120 H10 A10 10 0 0 1 0 110 V10 A10 10 0 0 1 10 0 Z"/>
+  <circle class="ln mu" cx="16" cy="16" r="7"/><circle class="ln mu" cx="104" cy="16" r="7"/><circle class="ln mu" cx="16" cy="104" r="7"/><circle class="ln mu" cx="104" cy="104" r="7"/>
+  <rect class="fl" x="44" y="44" width="32" height="32" rx="3"/>
+  <rect class="ln" x="88" y="40" width="22" height="40" rx="2"/>
+</g>
+<text x="346" y="276" text-anchor="middle" class="it ">FDC2214</text><text x="346" y="276" text-anchor="middle" class="en ">FDC2214</text>
+<path class="ln" d="M396 188 H418 M418 174 V202 M428 174 V202 M428 188 H440"/>
+<text x="423" y="226" text-anchor="middle" class="it strong">C</text><text x="423" y="226" text-anchor="middle" class="en strong">C</text>
+<path class="ln mu" d="M452 90 V292 H624" style="stroke-width:1.2"/><line class="ln ac" x1="453.5" y1="291.4" x2="614.2" y2="93.3" style="stroke-dasharray:5 5"/><circle class="fa dot" style="animation-delay:0.00s" cx="453.8" cy="291.1" r="4"/><circle class="fa dot" style="animation-delay:0.25s" cx="454.6" cy="290.1" r="4"/><circle class="fa dot" style="animation-delay:0.50s" cx="455.6" cy="289.1" r="4"/><circle class="fa dot" style="animation-delay:0.75s" cx="460.5" cy="283.2" r="4"/><circle class="fa dot" style="animation-delay:1.00s" cx="467.6" cy="273.5" r="4"/><circle class="fa dot" style="animation-delay:1.25s" cx="484.3" cy="252.8" r="4"/><circle class="fa dot" style="animation-delay:1.50s" cx="519.9" cy="209.6" r="4"/><circle class="fa dot" style="animation-delay:1.75s" cx="608.4" cy="100.6" r="4"/>
+<text x="452" y="82" text-anchor="start" class="it ">Keysight (pF)</text><text x="452" y="82" text-anchor="start" class="en ">Keysight (pF)</text>
+<text x="618" y="314" text-anchor="end" class="it ">FDC2214 (pF)</text><text x="618" y="314" text-anchor="end" class="en ">FDC2214 (pF)</text>
+<text x="618" y="282" text-anchor="end" class="it strong">y = 1,044x − 13,6</text><text x="618" y="282" text-anchor="end" class="en strong">y = 1.044x − 13.6</text>
+</svg></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Distributed Measurement · 2023/24</span><span class="en">Distributed Measurement · 2023/24</span></span><span class="uni__who"><span class="it">Gruppo di 3</span><span class="en">Team of 3</span></span></p>
+          <h4><span class="it">Misurare picofarad con la FDC2214</span><span class="en">Measuring picofarads with the FDC2214</span></h4>
+          <p><span class="it">Firmware Arduino in I²C, strumento virtuale in LabVIEW e calibrazione su un multimetro Keysight da 6½ cifre.</span><span class="en">Arduino firmware over I²C, a LabVIEW virtual instrument and calibration against a 6½-digit Keysight multimeter.</span></p>
+          <ul class="uni__nums mono"><li><b>38 → 111</b> <span class="it">campioni/s</span><span class="en">samples/s</span></li><li>Arduino</li><li>LabVIEW</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--svg"><svg class="svgfig" viewBox="0 0 640 360" role="img" aria-label="Casa con fotovoltaico, batteria e rete elettrica">
+<text x="20" y="28" text-anchor="start" class="it ">nZEB · fotovoltaico + batteria + rete</text><text x="20" y="28" text-anchor="start" class="en ">nZEB · solar + battery + grid</text>
+<g class="spin slow" style="transform-origin:90px 80px"><line class="ln ac" x1="90" y1="56" x2="90" y2="46" transform="rotate(0 90 80)" stroke-linecap="round"/><line class="ln ac" x1="90" y1="56" x2="90" y2="46" transform="rotate(45 90 80)" stroke-linecap="round"/><line class="ln ac" x1="90" y1="56" x2="90" y2="46" transform="rotate(90 90 80)" stroke-linecap="round"/><line class="ln ac" x1="90" y1="56" x2="90" y2="46" transform="rotate(135 90 80)" stroke-linecap="round"/><line class="ln ac" x1="90" y1="56" x2="90" y2="46" transform="rotate(180 90 80)" stroke-linecap="round"/><line class="ln ac" x1="90" y1="56" x2="90" y2="46" transform="rotate(225 90 80)" stroke-linecap="round"/><line class="ln ac" x1="90" y1="56" x2="90" y2="46" transform="rotate(270 90 80)" stroke-linecap="round"/><line class="ln ac" x1="90" y1="56" x2="90" y2="46" transform="rotate(315 90 80)" stroke-linecap="round"/></g><circle class="fa" cx="90" cy="80" r="17"/>
+<path class="ln ac flow" d="M112 96 Q170 110 232 126"/>
+<path class="ln bgf" d="M212 176 L322 96 L432 176 Z"/>
+<g transform="translate(266,128) rotate(-36)"><rect class="ln bgf" x="-40" y="-14" width="80" height="16"/><line class="ln mu" x1="-20" y1="-14" x2="-20" y2="2" style="stroke-width:1"/><line class="ln mu" x1="0" y1="-14" x2="0" y2="2" style="stroke-width:1"/><line class="ln mu" x1="20" y1="-14" x2="20" y2="2" style="stroke-width:1"/></g>
+<rect class="ln bgf" x="230" y="176" width="184" height="118"/>
+<rect class="fl" x="306" y="242" width="28" height="52"/>
+<rect class="ln" x="252" y="200" width="34" height="28"/><rect class="ln" x="356" y="200" width="34" height="28"/>
+<path class="ln ac flow" d="M414 262 H486"/>
+<g transform="translate(486,226)"><rect class="ln bgf" x="0" y="0" width="44" height="72" rx="4"/><rect class="fl" x="14" y="-6" width="16" height="6"/><rect class="fa charge" x="6" y="8" width="32" height="56" rx="2"/></g>
+<path class="ln mu flow rev" d="M414 196 H560"/>
+<g transform="translate(588,150)" class="ln"><path class="ln" d="M-22 150 L0 0 L22 150 M-14 96 H14 M-9 60 H9 M-30 30 H30 M-18 96 L9 60 M18 96 L-9 60"/></g>
+<text x="232" y="320" text-anchor="start" class="it ">casa</text><text x="232" y="320" text-anchor="start" class="en ">home</text><text x="508" y="320" text-anchor="middle" class="it ">batteria</text><text x="508" y="320" text-anchor="middle" class="en ">battery</text><text x="588" y="320" text-anchor="middle" class="it ">rete</text><text x="588" y="320" text-anchor="middle" class="en ">grid</text><text x="150" y="138" text-anchor="end" class="it ">fotovoltaico</text><text x="150" y="138" text-anchor="end" class="en ">solar</text>
+</svg></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Dynamical Systems Theory · 2023/24</span><span class="en">Dynamical Systems Theory · 2023/24</span></span><span class="uni__who"><span class="it">In coppia</span><span class="en">Pair</span></span></p>
+          <h4><span class="it">Una casa a energia quasi zero, in Simulink</span><span class="en">A nearly zero-energy home, in Simulink</span></h4>
+          <p><span class="it">Fotovoltaico, batteria e rete in un unico modello, provato negli scenari peggiori: poco sole, batteria scarica, picchi di consumo.</span><span class="en">Solar, battery and grid in a single model, tested in worst-case scenarios: little sun, a flat battery, consumption peaks.</span></p>
+          <ul class="uni__nums mono"><li>nZEB</li><li>Simulink · Simscape</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--svg"><svg class="svgfig" viewBox="0 0 640 360" role="img" aria-label="Tre barre da 600 cm tagliate secondo schemi diversi, dallo scarto maggiore al minore">
+<text x="60" y="58" text-anchor="start" class="it ">schema 3 · scarto 49,25 cm</text><text x="60" y="58" text-anchor="start" class="en ">pattern 3 · waste 49.25 cm</text><rect class="fl piece" style="animation-delay:0.00s" x="60.0" y="70" width="95.9" height="26" rx="2"/><rect class="fl piece" style="animation-delay:0.12s" x="157.9" y="70" width="95.9" height="26" rx="2"/><rect class="fl piece" style="animation-delay:0.24s" x="255.9" y="70" width="95.9" height="26" rx="2"/><rect class="fm2 piece" style="animation-delay:0.36s" x="353.8" y="70" width="89.0" height="26" rx="2"/><rect class="fm2 piece" style="animation-delay:0.48s" x="444.8" y="70" width="89.0" height="26" rx="2"/><rect class="fa scrap" x="537.3" y="70" width="42.7" height="26" rx="2"/><rect class="ln mu" x="60" y="70" width="520" height="26" rx="2" style="fill:none;stroke-width:1"/><text x="60" y="140" text-anchor="start" class="it ">schema 12 · scarto 3,2 cm</text><text x="60" y="140" text-anchor="start" class="en ">pattern 12 · waste 3.2 cm</text><rect class="fl piece" style="animation-delay:0.90s" x="60.0" y="152" width="95.9" height="26" rx="2"/><rect class="fl piece" style="animation-delay:1.02s" x="157.9" y="152" width="95.9" height="26" rx="2"/><rect class="fl piece" style="animation-delay:1.14s" x="255.9" y="152" width="95.9" height="26" rx="2"/><rect class="fm piece" style="animation-delay:1.26s" x="353.8" y="152" width="42.2" height="26" rx="2"/><rect class="fm piece" style="animation-delay:1.38s" x="398.0" y="152" width="42.2" height="26" rx="2"/><rect class="fm piece" style="animation-delay:1.50s" x="442.2" y="152" width="42.2" height="26" rx="2"/><rect class="fm piece" style="animation-delay:1.62s" x="486.4" y="152" width="42.2" height="26" rx="2"/><rect class="fm piece" style="animation-delay:1.74s" x="530.6" y="152" width="42.2" height="26" rx="2"/><rect class="fa scrap" x="577.0" y="152" width="3.0" height="26" rx="2"/><rect class="ln mu" x="60" y="152" width="520" height="26" rx="2" style="fill:none;stroke-width:1"/><text x="60" y="222" text-anchor="start" class="it ">schema 8 · scarto 0,55 cm</text><text x="60" y="222" text-anchor="start" class="en ">pattern 8 · waste 0.55 cm</text><rect class="fl piece" style="animation-delay:1.80s" x="60.0" y="234" width="95.9" height="26" rx="2"/><rect class="fl piece" style="animation-delay:1.92s" x="157.9" y="234" width="95.9" height="26" rx="2"/><rect class="fl piece" style="animation-delay:2.04s" x="255.9" y="234" width="95.9" height="26" rx="2"/><rect class="fm2 piece" style="animation-delay:2.16s" x="353.8" y="234" width="89.0" height="26" rx="2"/><rect class="fm piece" style="animation-delay:2.28s" x="444.8" y="234" width="42.2" height="26" rx="2"/><rect class="fm piece" style="animation-delay:2.40s" x="489.0" y="234" width="42.2" height="26" rx="2"/><rect class="fm piece" style="animation-delay:2.52s" x="533.2" y="234" width="42.2" height="26" rx="2"/><rect class="fa scrap" x="577.0" y="234" width="3.0" height="26" rx="2"/><rect class="ln mu" x="60" y="234" width="520" height="26" rx="2" style="fill:none;stroke-width:1"/><rect class="fm" x="60" y="312" width="14" height="14" rx="2"/><text x="82" y="324" text-anchor="start" class="it ">51 cm</text><text x="82" y="324" text-anchor="start" class="en ">51 cm</text><rect class="fm2" x="180" y="312" width="14" height="14" rx="2"/><text x="202" y="324" text-anchor="start" class="it ">105 cm</text><text x="202" y="324" text-anchor="start" class="en ">105 cm</text><rect class="fl" x="300" y="312" width="14" height="14" rx="2"/><text x="322" y="324" text-anchor="start" class="it ">113 cm</text><text x="322" y="324" text-anchor="start" class="en ">113 cm</text><rect class="fa" x="420" y="312" width="14" height="14" rx="2"/><text x="442" y="324" text-anchor="start" class="it ">scarto</text><text x="442" y="324" text-anchor="start" class="en ">waste</text>
+</svg></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Optimization and Control</span><span class="en">Optimization and Control</span></span><span class="uni__who"><span class="it">In coppia</span><span class="en">Pair</span></span></p>
+          <h4><span class="it">Meno scarti nel taglio dell'acciaio</span><span class="en">Less waste when cutting steel</span></h4>
+          <p><span class="it">Il taglio delle barre di un produttore di banchi scolastici, da un caso pubblicato su IEEE: programmazione lineare a due obiettivi e frontiera di Pareto, in Excel e MATLAB.</span><span class="en">Rod cutting at a school-desk manufacturer, from a case published by IEEE: two-objective linear programming and Pareto front, in Excel and MATLAB.</span></p>
+          <ul class="uni__nums mono"><li><b>21</b> <span class="it">schemi di taglio</span><span class="en">cutting patterns</span></li><li><b>11</b> <span class="it">soluzioni di Pareto</span><span class="en">Pareto solutions</span></li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--auto"><img src="assets/img/uni-color-mosaic.webp" alt="Le 350 immagini del dataset, ognuna ridotta al suo colore medio e raggruppate per etichetta: bianco, giallo, rosso, viola, blu, verde, nero" width="1082" height="300" loading="lazy"></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Statistical & Math. Methods for AI</span><span class="en">Statistical & Math. Methods for AI</span></span><span class="uni__who"><span class="it">In coppia</span><span class="en">Pair</span></span></p>
+          <h4><span class="it">Riconoscere i colori: CNN contro SVM</span><span class="en">Recognising colours: CNN vs SVM</span></h4>
+          <p><span class="it">350 immagini in sette colori, qui ridotte al loro colore medio. Una rete convoluzionale contro una SVM one-vs-all su dati compressi con PCA, in MATLAB.</span><span class="en">350 images in seven colours, shown here as their average colour. A convolutional network against a one-vs-all SVM on PCA-compressed data, in MATLAB.</span></p>
+          <ul class="uni__nums mono"><li><b>CNN 90%</b> · 10 MB</li><li><b>SVM 80%</b> · 364 KB</li></ul>
+        </div>
+      </article>
+      <article class="uni rv">
+        <figure class="uni__img uni__img--svg"><svg class="svgfig" viewBox="0 0 640 360" role="img" aria-label="Piattaforma inclinata da due attuatori in elastomero dielettrico">
+<text x="20" y="28" text-anchor="start" class="it ">NARX: y(t−10…t−1), u(t) → α(t)</text><text x="20" y="28" text-anchor="start" class="en ">NARX: y(t−10…t−1), u(t) → α(t)</text>
+<rect class="fl" x="190" y="282" width="260" height="14" rx="3"/>
+<line class="ln" x1="320" y1="282" x2="320" y2="168" style="stroke-width:4"/>
+<g class="dea dea-l" style="transform-origin:240px 282px"><rect class="fa" x="214" y="168" width="52" height="14" rx="7" style="opacity:0.55"/><rect class="fa" x="214" y="190" width="52" height="14" rx="7" style="opacity:0.64"/><rect class="fa" x="214" y="212" width="52" height="14" rx="7" style="opacity:0.73"/><rect class="fa" x="214" y="234" width="52" height="14" rx="7" style="opacity:0.82"/><rect class="fa" x="214" y="256" width="52" height="14" rx="7" style="opacity:0.91"/></g><g class="dea dea-r" style="transform-origin:400px 282px"><rect class="fa" x="374" y="168" width="52" height="14" rx="7" style="opacity:0.55"/><rect class="fa" x="374" y="190" width="52" height="14" rx="7" style="opacity:0.64"/><rect class="fa" x="374" y="212" width="52" height="14" rx="7" style="opacity:0.73"/><rect class="fa" x="374" y="234" width="52" height="14" rx="7" style="opacity:0.82"/><rect class="fa" x="374" y="256" width="52" height="14" rx="7" style="opacity:0.91"/></g>
+<g class="tilt" style="transform-origin:320px 160px"><rect class="fl" x="200" y="152" width="240" height="12" rx="3"/><circle class="bgf ln" cx="320" cy="158" r="7"/></g>
+<path class="ln mu" d="M470 158 A150 150 0 0 0 470 130" style="stroke-dasharray:3 4"/>
+<text x="482" y="146" text-anchor="start" class="it ">α</text><text x="482" y="146" text-anchor="start" class="en ">α</text>
+<g transform="translate(40,300)"><text x="0" y="-62" text-anchor="start" class="it ">V_diff</text><text x="0" y="-62" text-anchor="start" class="en ">V_diff</text><path class="ln ac flow" d="M0 -30 L12 -48 L24 -12 L36 -40 L48 -20 L60 -50 L72 -14 L84 -36 L96 -26 L108 -44 L120 -18"/></g>
+</svg></figure>
+        <div class="uni__body">
+          <p class="uni__meta mono"><span><span class="it">Data Model Identification and Intelligent Control</span><span class="en">Data Model Identification and Intelligent Control</span></span><span class="uni__who"><span class="it">In coppia</span><span class="en">Pair</span></span></p>
+          <h4><span class="it">Identificare un soft robot dalla sola tensione</span><span class="en">Identifying a soft robot from voltage alone</span></h4>
+          <p><span class="it">Una rete NARX in MATLAB stima l'orientamento della piattaforma dalla tensione sugli elastomeri, in anello aperto e in anello chiuso. Sistema dal paper “Sensorless Proprioception in Multi-DoF Dielectric Elastomer Soft Robots via System-Level Self-Sensing”.</span><span class="en">A NARX network in MATLAB estimates the platform orientation from the elastomer voltage, open-loop and closed-loop. System from the paper “Sensorless Proprioception in Multi-DoF Dielectric Elastomer Soft Robots via System-Level Self-Sensing”.</span></p>
+          <ul class="uni__nums mono"><li>NARX</li><li>MATLAB</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ---- Free time ---- -->
+  <div class="wrap group-head">
+    <p class="mono more__label"><span class="it">Nel tempo libero</span><span class="en">In my spare time</span></p>
+    <p class="academic__note"><span class="it">Progetti personali: web app e un videogioco.</span><span class="en">Personal projects: web apps and a video game.</span></p>
+  </div>
+
+  <!-- ---- 04 VitaCam ---- -->
+  <article class="case" id="vitacam">
+    <div class="wrap case__grid case__grid--rev">
+      <header class="case__head">
+        <p class="case__meta mono"><span>04</span><span class="it">Computer vision · 2026</span><span class="en">Computer vision · 2026</span></p>
+        <h3 class="rv"><span class="it">VitaCam: misure senza contatto da una telecamera</span><span class="en">VitaCam: contactless measurements from a camera</span></h3>
+        <div class="case__body rv">
+          <p class="it">Quanto si può misurare con la fotocamera che hai già in tasca? Web app per iPhone e PC che lavora tutta sul dispositivo: il video non lascia mai il telefono.</p>
+          <p class="en">How much can you measure with the camera already in your pocket? A web app for iPhone and desktop that runs entirely on-device: video never leaves the phone.</p>
+          <ul class="ticks">
+            <li><span class="it"><b>rPPG</b>: frequenza cardiaca dal volto (GREEN, CHROM, POS) con indice di qualità del segnale. Errore medio di 1,4 BPM sul dataset MCD-rPPG.</span><span class="en"><b>rPPG</b>: heart rate from the face (GREEN, CHROM, POS) with a signal-quality index. 1.4 BPM mean error on the MCD-rPPG dataset.</span></li>
+            <li><span class="it"><b>TapScore</b>: finger tapping misurato in modo oggettivo, validato con riprese a 240 fps.</span><span class="en"><b>TapScore</b>: objective finger-tapping measurement, validated against 240 fps footage.</span></li>
+            <li><span class="it"><b>Validazione</b>: protocollo scritto prima dei test, saturimetro come riferimento. Sviluppo ispirato a IEC 62304, analisi dei rischi a ISO 14971.</span><span class="en"><b>Validation</b>: protocol written before testing, pulse oximeter as reference. Development inspired by IEC 62304, risk analysis by ISO 14971.</span></li>
+          </ul>
+          <ul class="tags mono"><li>TypeScript</li><li>MediaPipe</li><li>Signal processing</li><li>Python · pytest</li><li>CI</li></ul>
+        </div>
+      </header>
+      <div class="case__media stack rv">
+        <img class="stack__a" src="assets/img/vitacam-home.webp" alt="Schermata principale di VitaCam con i moduli" loading="lazy" width="1100" height="760">
+        <img class="stack__b" src="assets/img/vitacam-reference.webp" alt="Pagina di riferimento per il protocollo di validazione rPPG" loading="lazy" width="1100" height="760">
+        <img class="stack__c phone" src="assets/img/vitacam-mobile.webp" alt="VitaCam su iPhone" loading="lazy" width="720" height="1558">
+      </div>
+    </div>
+  </article>
+
+  <!-- ---- 05 Game ---- -->
+  <article class="case case--game" id="maggio">
+    <div class="wrap">
+      <header class="case__head case__head--wide">
+        <p class="case__meta mono"><span>05</span><span class="it">Game design · in sviluppo</span><span class="en">Game design · in progress</span></p>
+        <h3 class="rv"><span class="it">Il Maggio di Accettura, un videogioco per iPhone</span><span class="en">Il Maggio di Accettura, an iPhone game</span></h3>
+        <div class="case__body case__body--wide rv">
+          <p class="it">La festa del mio paese in nove fasi giocabili, dal taglio del cerro nel bosco alla scalata a mani nude. Grafica e musica originali generate via codice; la versione definitiva è in sviluppo su Unity 6.</p>
+          <p class="en">My hometown's festival in nine playable phases, from felling the oak in the woods to the bare-handed climb. Original art and music generated in code; the full version is in development in Unity 6.</p>
+        </div>
+      </header>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="gallery__track" id="galleryTrack">
+        <figure><img src="assets/img/maggio-menu.webp" alt="Menu del gioco con le nove fasi" loading="lazy" width="720" height="1558"><figcaption class="mono">00 · Menu</figcaption></figure>
+        <figure><img src="assets/img/maggio-taglio.webp" alt="Fase 1, il taglio del cerro" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">01 · Il taglio</span><span class="en">01 · The felling</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-trasporto.webp" alt="Fase 2, il trasporto con i buoi" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">02 · Il trasporto</span><span class="en">02 · The haul</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-cima.webp" alt="Fase 4, la cima portata a spalla" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">04 · La cima</span><span class="en">04 · The crown</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-innesto.webp" alt="Fase 5, l'innesto in piazza" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">05 · L'innesto</span><span class="en">05 · The joining</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-scalata.webp" alt="Fase 8, la scalata del Maggio" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">08 · La scalata</span><span class="en">08 · The climb</span></figcaption></figure>
+        <figure><img src="assets/img/maggio-fuochi.webp" alt="Fase 9, i fuochi al tratturo" loading="lazy" width="720" height="1558"><figcaption class="mono"><span class="it">09 · I fuochi</span><span class="en">09 · Fireworks</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="wrap"><ul class="tags mono tags--after"><li>JavaScript · Canvas</li><li>Web Audio</li><li>Unity 6 · C#</li><li>Game design</li></ul></div>
+  </article>
+
+  <!-- ---- More apps ---- -->
+  <div class="wrap more">
+    <p class="mono more__label"><span class="it">Altre applicazioni</span><span class="en">Other apps</span></p>
+    <div class="more__grid">
+      <div class="app rv">
+        <div class="app__shot"><img src="assets/img/salute.webp" alt="Salute, la schermata Oggi con calorie, anelli di attività e prossimo pasto" loading="lazy" width="780" height="1040"></div>
+        <div class="app__txt">
+          <h4>Salute</h4>
+          <p class="it">Alimentazione e allenamento per iPhone: menu e spesa settimanali, Apple Salute tramite Comandi Rapidi, battito dalla fotocamera con il motore di VitaCam.</p>
+          <p class="en">Nutrition and training for iPhone: weekly menus and shopping lists, Apple Health through Shortcuts, camera heart rate with the VitaCam engine.</p>
+          <ul class="tags mono"><li>TypeScript</li><li>PWA</li><li>iOS Shortcuts</li></ul>
+        </div>
+      </div>
+      <div class="app rv">
+        <div class="app__shot"><img src="assets/img/mymind-child.webp" alt="Scheda di un bambino in MyMind, con dati di esempio" loading="lazy" width="780" height="1040"><span class="app__badge mono"><span class="it">Dati di esempio</span><span class="en">Sample data</span></span></div>
+        <div class="app__txt">
+          <h4>MyMind</h4>
+          <p class="it">Quaderno clinico per psicologhe dell'età evolutiva: dati cifrati solo sul dispositivo, OCR locale delle foto del palinsesto, report per i genitori.</p>
+          <p class="en">Clinical notebook for child psychologists: encrypted on-device data, on-device OCR of schedule photos, progress reports for parents.</p>
+          <ul class="tags mono"><li>WebCrypto</li><li>Tesseract</li><li>PWA</li></ul>
+        </div>
+      </div>
+      <div class="app rv">
+        <div class="app__shot"><img src="assets/img/ascent.webp" alt="Ascent English, il piano del giorno con il percorso tra i livelli" loading="lazy" width="780" height="1040"></div>
+        <div class="app__txt">
+          <h4>Ascent English</h4>
+          <p class="it">Piano di studio giorno per giorno dall'A2 al C2: test di livello, flashcard a ripetizione spaziata, grammatica con esercizi autocorretti, offline.</p>
+          <p class="en">Day-by-day study plan from A2 to C2: placement test, spaced-repetition flashcards, self-marking grammar exercises, offline.</p>
+          <ul class="tags mono"><li>JavaScript</li><li>Service Worker</li><li>Offline</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="mono idx">(04)</span>
+    <h2 class="contact__title rv"><span class="it">Parliamone.</span><span class="en">Let's talk.</span></h2>
+    <div class="contact__links rv">
+      <a class="big-link" href="https://www.linkedin.com/in/mario-simone-a57969440" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a>
+      <a class="big-link" href="https://github.com/mariosimone2k" target="_blank" rel="noopener">GitHub <i aria-hidden="true">↗</i></a>
+    </div>
+  </div>
+  <footer class="foot wrap mono">
+    <span>© 2026 Mario Simone</span>
+    <span id="clock">Matera</span>
+    <a href="#top"><span class="it">Torna su ↑</span><span class="en">Back to top ↑</span></a>
+  </footer>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/cloud.js?v=202612011800" defer></script>
+<script src="js/arm.js?v=202611301405" defer></script>
+<script src="js/main.js?v=202612011800" defer></script>
+</body>
+</html>

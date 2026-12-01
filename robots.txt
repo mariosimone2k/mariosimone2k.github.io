@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /apps/
+Disallow: /MyMind/
+Disallow: /C1-english/
