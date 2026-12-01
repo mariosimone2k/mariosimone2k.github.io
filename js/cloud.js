@@ -85,25 +85,21 @@
       const n = Math.round(Math.PI * 2 * rad / (.045 * s));
       for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + (r() - .5) * .01; this.rings.push([Math.cos(a) * rad, Math.sin(a) * rad, rad]); }
     }
-    // crates passing by
-    this.crates = [];
-    const defs = [[1.0, 1.35, [.34, .34, .34]], [2.4, -1.45, [.46, .26, .40]], [3.9, 1.25, [.28, .55, .28]]];
-    for (const d of defs) this.crates.push({ x: d[0], z: d[1], pts: boxGrid(r, [0, d[2][1] / 2, 0], d[2], .035 * s, 'xXYzZ') });
 
     // humanoids walking past (G1-like proportions, about 1.25 m tall). Local frame: x forward, y up, z left
     const hb = [];
-    [].push.apply(hb, boxGrid(r, [0, .87, 0], [.13, .34, .25], .024 * s, 'xXyYzZ'));                  // torso
-    [].push.apply(hb, boxGrid(r, [0, .69, 0], [.11, .09, .21], .024 * s, 'xXyzZ'));                   // pelvis
-    for (let i = 0; i < 160 / s; i++) {                                                               // head
+    [].push.apply(hb, boxGrid(r, [0, .87, 0], [.13, .34, .25], .015 * s, 'xXyYzZ'));                  // torso
+    [].push.apply(hb, boxGrid(r, [0, .69, 0], [.11, .09, .21], .015 * s, 'xXyzZ'));                   // pelvis
+    for (let i = 0; i < 420 / s; i++) {                                                               // head
       const u = r() * 2 - 1, a = r() * Math.PI * 2, q = Math.sqrt(1 - u * u);
       const x = q * Math.cos(a) * .075, y = 1.17 + u * .095, z = q * Math.sin(a) * .07;
       hb.push([x, y, z, x > .045 && Math.abs(y - 1.18) < .022 ? 1 : 0]);                              // visor (accent)
     }
-    for (let i = 0; i < 24 / s; i++) hb.push([(r() - .5) * .05, 1.04 + r() * .04, (r() - .5) * .05, 0]); // neck
+    for (let i = 0; i < 70 / s; i++) hb.push([(r() - .5) * .05, 1.04 + r() * .04, (r() - .5) * .05, 0]); // neck
     this.humBody = hb;
-    this.humFoot = boxGrid(r, [.045, -.02, 0], [.19, .04, .08], .024 * s, 'xXyYzZ');
+    this.humFoot = boxGrid(r, [.045, -.02, 0], [.19, .04, .08], .015 * s, 'xXyYzZ');
     this.humLimb = [];
-    for (let i = 0; i < 70 / s; i++) this.humLimb.push([r(), r() * Math.PI * 2]);
+    for (let i = 0; i < 180 / s; i++) this.humLimb.push([r(), r() * Math.PI * 2]);
     // two humanoids walking with the quadruped, at its same depth so the real scale shows (about 1.27 m vs 0.4 m).
     // s = sideways offset across the view (metres), lane = offset along the view axis
     this.humans = [{ s: .64, lane: .1, ph: 0 }, { s: -.62, lane: .1, ph: 2.1 }];
@@ -174,11 +170,6 @@
       const base = (1 - q[2] / 2.8) * .75;
       put(p, Math.min(1, base + lit * .55), lit > .2 ? accent : muted);
     }
-    // crates
-    for (let c = 0; c < this.crates.length; c++) {
-      const cr = this.crates[c], x = ((cr.x - travel) % 5.4 + 5.4) % 5.4 - 2.7, edge = Math.min(1, (2.7 - Math.abs(x)) * 1.5);
-      for (let i = 0; i < cr.pts.length; i++) { const q = cr.pts[i], p = proj(q[0] + x, q[1], q[2] + cr.z); if (!p) continue; const near = Math.max(0, Math.min(1, (p[2] - dist + 1.1) / .7)); if (near > 0) put(p, fade(p[2]) * .35 * edge * near, ink); }
-    }
     // shared fade for things that pass by: vanish near the screen edges and right in front of the camera
     function nearFade(p) { return Math.max(0, Math.min(1, (p[2] - dist + 1.1) / .7)); }
     function wrapX(x) { return ((x + 2.7) % 5.4 + 5.4) % 5.4 - 2.7; }
@@ -186,7 +177,7 @@
     // humanoids: two-link legs with ground contact, arms swinging against the legs
     const limb = this.humLimb;
     for (let n = 0; n < this.humans.length; n++) {
-      const hu = this.humans[n], al = .85;
+      const hu = this.humans[n], al = .95;
       const bx = hu.s * Math.cos(o.yaw) + hu.lane * Math.sin(o.yaw), bz = -hu.s * Math.sin(o.yaw) + hu.lane * Math.cos(o.yaw);
       const ph = t * .22 / .134 + hu.ph;   // same ground speed as the quadruped
       const legs = [], arms = [];
@@ -227,8 +218,8 @@
     // drones: body, arms and rotor guards, plus blades spinning inside the guards
     const db = this.droneBody, rotors = this.rotors;
     const drones = [
-      [.1 + Math.cos(t * .32) * .7, .85 + Math.sin(t * 1.7) * .03, .4 + Math.sin(t * .32) * .45, .85],
-      [wrapX(2.2 - travel - t * .3), 1.3 + Math.sin(t * 1.3 + 1) * .03, 2.0, .7]
+      [.1 + Math.cos(t * .32) * .7, 1.7 + Math.sin(t * 1.7) * .04, .4 + Math.sin(t * .32) * .45, .85],
+      [wrapX(2.2 - travel - t * .3), 1.95 + Math.sin(t * 1.3 + 1) * .04, 2.0, .7]
     ];
     for (let n = 0; n < drones.length; n++) {
       const d = drones[n], edge = n ? Math.min(1, (2.7 - Math.abs(d[0])) * 1.5) : 1, al = d[3] * edge;

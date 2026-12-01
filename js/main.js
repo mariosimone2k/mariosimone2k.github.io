@@ -51,7 +51,7 @@
       const small = window.innerWidth < 760;
       const heroCloud = new PointCloudRobot(hero, small
         ? { offsetX: 0.02, offsetY: 0.16, scale: 1.5, dist: 2.5, density: 0.7 }
-        : { offsetX: 0.22, offsetY: 0.06, scale: 1.75, dist: 3.1, pitch: 0.26 });
+        : { offsetX: 0.22, offsetY: 0.16, scale: 1.4, dist: 3.1, pitch: 0.26 });
       heroCloud.start();
     }
   } catch (err) { /* the hero cloud must never stop the rest of the page */ }
