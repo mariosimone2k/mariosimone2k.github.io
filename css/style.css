@@ -397,7 +397,7 @@ html.js.anim .rv{opacity:0;transform:translateY(28px)}
 .case__photo figcaption{margin-top:12px;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:12px}
 .shots--3{grid-template-columns:repeat(3,1fr)}
 .shots--3 img{aspect-ratio:auto}
-.group-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-top:clamp(88px,10vw,140px);padding-bottom:18px;margin-bottom:8px}
+.group-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px;align-items:end;padding-top:clamp(88px,10vw,140px);padding-bottom:18px;margin-bottom:8px}
 .group-head .more__label{border:0;padding:0;margin:0}
 .path__timeline{padding-bottom:clamp(80px,10vw,140px)}
 .path__timeline>*{max-width:880px;margin-left:calc(120px + 24px)}
