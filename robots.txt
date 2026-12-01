@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /apps/
+Disallow: /VitaCam/
+Disallow: /salute/
 Disallow: /MyMind/
 Disallow: /C1-english/
